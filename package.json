@@ -1,0 +1,12 @@
+{
+  "name": "pausemanger",
+  "version": "2.2.0",
+  "private": true,
+  "description": "PauseManger — dépendances des fonctions serverless Vercel (dossier api/)",
+  "author": "loangm",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
