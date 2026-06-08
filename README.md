@@ -171,27 +171,32 @@ PauseManger/
 
 ## ☁️ Déploiement (Vercel)
 
-Un **seul projet Vercel** déploie l'app :
+Un **seul projet Vercel** déploie l'app via le mode **Services** (plusieurs services
+dans un même projet). Deux services sont définis dans [`vercel.json`](./vercel.json) :
 
-- le **frontend** (build CRA statique, sortie `frontend/build`) ;
-- l'**API** via les **fonctions serverless** du dossier [`api/`](./api) (ex. `GET /api/restaurants`),
-  qui lisent la source unique `backend/data/restaurants.js`.
+- **`frontend`** — build CRA statique, monté sur `/` (préréglage `create-react-app`) ;
+- **`backend`** — serveur Express, monté sur `/api`.
 
-Le frontend appelle `/api/*` (même domaine → pas de CORS).
-Toute la configuration est dans [`vercel.json`](./vercel.json).
+Le frontend appelle `/api/*` (même domaine → pas de CORS). Sur Vercel, le préfixe
+`/api` est **retiré** avant d'atteindre le service backend (il reçoit `/restaurants`,
+`/login`, `/orders`) : c'est pourquoi `server.js` monte ses routes à la fois sur `/api`
+(dev, proxy CRA) et sur `/` (prod, préfixe retiré).
 
 1. Pousser le dépôt (privé) sur GitHub.
-2. Sur [Vercel](https://vercel.com/), importer le dépôt — la config est détectée automatiquement.
-3. Dans les *Environment Variables* du projet, définir **`JWT_SECRET`** (clé secrète qui
-   signe les jetons de connexion).
+2. Sur [Vercel](https://vercel.com/), importer le dépôt. L'**Application Preset**
+   « Services » est détecté automatiquement et utilise le [`vercel.json`](./vercel.json).
+3. Dans les *Environment Variables* du projet, définir :
+   - **`JWT_SECRET`** — clé secrète qui signe les jetons de connexion ;
+   - **`CI`** = `false` — évite que les *warnings* ESLint fassent échouer le build CRA.
 4. Déployer.
 
 > **Conception démo (sans base de données).** Les comptes sont pré-écrits dans
 > `backend/data/users.js` (connexion via JWT), et les commandes passées en ligne sont
 > conservées côté navigateur (localStorage). Pour une vraie persistance multi-appareils,
-> brancher une base (Vercel KV, Postgres…). Le serveur Express de `backend/` sert au
-> développement local (via le proxy CRA) et partage la même source de données que les
-> fonctions serverless.
+> brancher une base (Vercel KV, Postgres…). Le serveur Express de `backend/` est partagé
+> entre le développement local (via le proxy CRA) et la production (service Vercel) ;
+> le dossier [`api/`](./api) contient l'ancienne variante en fonctions serverless,
+> conservée à titre de référence (inutilisée en mode Services).
 
 -----
 

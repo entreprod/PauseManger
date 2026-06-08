@@ -19,11 +19,19 @@ app.get('/', (req, res) => {
   res.json({ name: 'PauseManger API', version: '2.2.0', status: 'ok' });
 });
 
-// Routes API — MÊMES chemins qu'en prod (fonctions serverless Vercel api/*),
-// pour une parité dev/prod parfaite (le proxy CRA renvoie /api ici en local).
-app.use('/api/restaurants', restaurantRoutes); // catalogue        (= api/restaurants.js)
-app.post('/api/login', authController.login);   // connexion        (= api/login.js)
-app.use('/api/orders', orderRoutes);            // historique seed  (= api/orders.js)
+// Routeur API réutilisable — un seul jeu de routes monté à deux endroits.
+const api = express.Router();
+api.use('/restaurants', restaurantRoutes); // catalogue        (= api/restaurants.js)
+api.post('/login', authController.login);   // connexion        (= api/login.js)
+api.use('/orders', orderRoutes);            // historique seed  (= api/orders.js)
+
+// Deux points de montage pour une parité dev/prod parfaite :
+//  - "/api" : en local, le proxy CRA renvoie /api/* vers ce serveur (port 5000).
+//  - "/"    : sur Vercel (mode Services), le routePrefix "/api" du service backend
+//             est RETIRÉ avant d'atteindre le service → il reçoit /restaurants,
+//             /login, /orders. Le frontend, lui, continue d'appeler /api/* partout.
+app.use('/api', api);
+app.use('/', api);
 
 // 404
 app.use((req, res) => {
