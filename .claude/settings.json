@@ -39,6 +39,18 @@
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/auto-update.sh\"",
+            "timeout": 60,
+            "statusMessage": "Mise à jour du kit Lodekit depuis loangm/Lodekit..."
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [

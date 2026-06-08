@@ -59,6 +59,18 @@ sur une réponse de suivi courte / un simple accusé de réception.
 - ℹ️ Un hook peut signaler les commits **« Unverified »** ou réclamer un autre email :
   **attendu, à ignorer** — on garde l'identité `loangm` (pas de `--reset-author`).
 
+## 📚 Mémoire & apprentissage (Lodekit qui apprend)
+- **Début de session** : lire `.claude/MEMOIRE.md` — leçons et pièges déjà appris
+  sur d'autres projets (évite de refaire les mêmes erreurs).
+- **Quand tu apprends un truc durable** (loangm te corrige, tu résous un piège,
+  une préférence se dégage) : **proposer `/apprendre`** pour le remonter dans le
+  kit `loangm/Lodekit`, afin que **tous les projets** en profitent.
+- Distinguer : leçon propre à CE projet → reste dans ce `CLAUDE.md` ; leçon
+  réutilisable ailleurs → remonte dans le kit via `/apprendre`.
+- 🔁 **Auto-MAJ** : le hook `SessionStart` (`.claude/hooks/auto-update.sh`) resync le
+  kit depuis Lodekit à chaque démarrage — nécessite la variable d'env `LODEKIT_TOKEN`
+  (token GitHub `Contents: Read` sur Lodekit) ; sans token, il saute en silence.
+
 ## 🏗️ Architecture du projet (carte fonctionnalité → fichier)
 - **Données (SOURCE UNIQUE)** → `backend/data/` : `restaurants.js` (catalogue),
   `users.js` (comptes démo, mots de passe hachés bcrypt), `orders.js` (commandes seed).
