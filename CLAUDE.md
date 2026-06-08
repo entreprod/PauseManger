@@ -3,8 +3,8 @@
 Consignes permanentes pour Claude Code sur ce dépôt. Lu automatiquement à chaque
 session (y compris les sessions cloud depuis l'iPhone).
 
-> 📋 Carte du projet (kit **Lodekit**). La tenir courte et à jour : elle évite de
-> tout relire (économie de tokens).
+> 📋 Carte du projet (kit **Lodekit**). La tenir courte et à jour : c'est la **carte**
+> qui évite de tout relire (économie de tokens).
 
 ---
 
@@ -15,15 +15,22 @@ session (y compris les sessions cloud depuis l'iPhone).
 - **Stack** : React 18.3 (Create React App) + React Router 7 + Leaflet/React-Leaflet
   côté frontend ; **Express 4** (JWT + bcryptjs) côté backend. Pas de base de
   données (démo) : comptes pré-écrits + commandes en localStorage.
+- **Déploiement Vercel = mode Services** (`experimentalServices`) : service `frontend`
+  (CRA) sur `/`, service `backend` (Express, `entrypoint: backend/server.js`) sur `/api`.
+  Env Vercel à définir : `JWT_SECRET` + `CI=false`. Détails du mode Services :
+  `.claude/skills/setup/references/vercel-services.md`.
 
-## 🔗 À la fin de CHAQUE réponse
-Toujours terminer par **les deux liens, propres et SANS aucun texte autour**
-(GitHub au-dessus, live en dessous) :
+## 🔗 Liens en fin de réponse
+Donner les **trois liens du projet** — dans l'ordre : **GitHub** (repo), **tableau
+de bord Vercel**, puis **live** — **une SEULE fois**, tout en bas.
+⚠️ **Anti-répétition** : jamais deux fois dans la même réponse ; ne PAS les réafficher
+sur une réponse de suivi courte / un simple accusé de réception.
 
 🔗 https://github.com/loangm/PauseManger
-📱 https://pausemanger.vercel.app
+🔗 https://vercel.com/loangm/pausemanger
+🔗 https://pausemanger.vercel.app
 
-*(Un hook `Stop` réaffiche le lien live automatiquement, en filet de sécurité.)*
+*(Le hook `Stop` sert déjà de filet de sécurité pour le rappel.)*
 
 ## 🔁 Workflow Git OBLIGATOIRE (à chaque modif de code)
 1. `git add` + `git commit` — message clair en **français**, format
@@ -44,7 +51,9 @@ Toujours terminer par **les deux liens, propres et SANS aucun texte autour**
 
 ## ✍️ Identité des commits
 - Auteur **et** committer = **`loangm <loangm@users.noreply.github.com>`**.
-- Ne **jamais** écrire l'identifiant de modèle dans un commit/PR/commentaire.
+- Ne **jamais** écrire l'identifiant de modèle (`claude-...`) dans un commit/PR/commentaire.
+- ℹ️ Un hook peut signaler les commits **« Unverified »** ou réclamer un autre email :
+  **attendu, à ignorer** — on garde l'identité `loangm` (pas de `--reset-author`).
 
 ## 🏗️ Architecture du projet (carte fonctionnalité → fichier)
 - **Données (SOURCE UNIQUE)** → `backend/data/` : `restaurants.js` (catalogue),
@@ -57,8 +66,7 @@ Toujours terminer par **les deux liens, propres et SANS aucun texte autour**
 - **Frontend** → `frontend/src/` : `context/` (AuthContext, OrdersContext,
   RestaurantsContext, panier, favoris, thème), `pages/`, `components/`, `styles/`.
   Les appels API utilisent des URL relatives `fetch('/api/...')` (même domaine).
-- **Déploiement** → `vercel.json` : mode **Services** (`experimentalServices`),
-  service `frontend` (CRA) sur `/`, service `backend` (Express) sur `/api`.
+- **Déploiement** → `vercel.json` : mode **Services** (`experimentalServices`).
 - **`api/` (racine)** → ancienne variante en fonctions serverless, **inutilisée**
   en mode Services (conservée pour référence).
 
@@ -67,8 +75,10 @@ Toujours terminer par **les deux liens, propres et SANS aucun texte autour**
 2. Question sur une **donnée** (un restaurant, un compte) → lire le fichier
    `backend/data/*.js` concerné, pas un gros fichier source.
 3. Localiser dans un fichier → **Grep** (ancre connue) puis Read `offset`/`limit`.
-4. **graphify** non installé ici. Repo à 37 fichiers : l'indexer
-   (`graphify .`) ferait gagner des tokens sur les prochaines sessions — optionnel.
+4. **graphify** non installé ici. Repo à 37 fichiers : l'indexer (`graphify .`)
+   ferait gagner des tokens sur les prochaines sessions — optionnel.
+5. **Pas de méta-narration** : appliquer les automatismes du kit (identité git
+   `loangm`, hook `Stop`, règle des liens de fin…) **silencieusement**.
 
 ## 🎨 UI / design
 - Concevoir/revoir une UI → skill **ui-ux-pro-max** (`--design-system` d'abord).
@@ -78,8 +88,10 @@ Toujours terminer par **les deux liens, propres et SANS aucun texte autour**
 
 ## 🔐 Sécurité / dette technique
 - Ne **jamais** committer de secret. Variables sensibles → **env Vercel**.
-- **Variables d'env Vercel à définir** : `JWT_SECRET` (signe les jetons) et
-  `CI=false` (évite que les warnings ESLint fassent échouer le build CRA).
+- **Tokens (GitHub/Vercel)** : loangm les fournit à la demande quand c'est
+  nécessaire ; **ne pas lui rappeler de les révoquer**. Les garder hors logs/dépôt.
+- **Variables d'env Vercel** : `JWT_SECRET` (signe les jetons) et `CI=false`
+  (évite que les warnings ESLint fassent échouer le build CRA).
 - Démo sans base : comptes pré-écrits dans `backend/data/users.js` ; les commandes
   passées en ligne vivent côté navigateur (localStorage), non persistées serveur.
 

@@ -65,12 +65,13 @@ l'utilisateur**, prêt à l'emploi. Réponds en **français**.
   détaillée, aucune référence morte.
 - **Liens en fin de réponse — GitHub AU-DESSUS du live, MÊME projet** : après un
   dépôt (et dans toute réponse de suivi sur le projet), terminer par le **lien du
-  repo GitHub** puis, **juste en dessous**, le **lien live** (Vercel). ⚠️ Les
-  **deux liens doivent concerner LE MÊME projet** : un seul et même
-  `nom_du_projet` dans les deux URL — jamais le GitHub d'un projet et le live d'un
-  autre. Forme exacte (GitHub d'abord, live ensuite) :
+  repo GitHub** puis le **tableau de bord Vercel**, puis le **lien live** (Vercel).
+  ⚠️ Les **trois liens doivent concerner LE MÊME projet** : un seul et même
+  `nom_du_projet` dans les trois URL — jamais le GitHub d'un projet et le live d'un
+  autre. Forme exacte (GitHub, puis dashboard, puis live) :
   ```
   🔗 https://github.com/loangm/nom_du_projet
+  🔗 https://vercel.com/loangm/nom_du_projet
   🔗 https://nom_du_projet.vercel.app
   ```
 - **Apprentissage continu (workflow imposé par loangm)** : dès qu'une **nouvelle
@@ -240,12 +241,12 @@ git push --force origin main      # CONFIRMER avant tout force-push
 - Aucun `node_modules` suivi : `git ls-files | grep -E 'node_modules'` doit être
   vide. (Les `build`/`dist` **vendored** requis peuvent légitimement être suivis ;
   vérifier seulement qu'aucun build **régénérable du projet** n'a fui.)
-- Visibilité **privée**. **Terminer la réponse par les deux liens, GitHub
-  AU-DESSUS du live** (ordre imposé par loangm) — lien du repo puis, juste en
-  dessous, lien live. ⚠️ **Même `nom_du_projet` dans les deux URL** (un seul
-  projet, jamais deux différents) :
+- Visibilité **privée**. **Terminer la réponse par les trois liens** (ordre imposé
+  par loangm) — repo GitHub, puis tableau de bord Vercel, puis live. ⚠️ **Même
+  `nom_du_projet` dans les trois URL** (un seul projet, jamais deux différents) :
   ```
   🔗 https://github.com/loangm/nom_du_projet
+  🔗 https://vercel.com/loangm/nom_du_projet
   🔗 https://nom_du_projet.vercel.app
   ```
 

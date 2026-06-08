@@ -95,33 +95,74 @@ choisie, et aller à l'**étape 3**.
 ## Étape 3 — Générer le CLAUDE.md du projet (depuis le template)
 - Lire `CLAUDE.template.md` (à la racine du kit) et le **copier en `CLAUDE.md`**
   à la racine du projet en remplaçant les placeholders avec les infos réelles
-  collectées : `{{PROJECT_NAME}}`, `{{STACK}}`, `{{HOST}}`, `{{DEPLOY_URL}}`,
-  `{{REPO_URL}}` (= `git remote get-url origin`, format `https://github.com/...`),
-  branche, carte des fichiers, pièges.
+  collectées (nom, stack, hébergeur, URL, branche, carte des fichiers, pièges).
+- **`{{REPO_URL}}`** = `https://github.com/<owner>/<repo>`. Déduire `<owner>/<repo>`
+  du remote — **même en session cloud** où l'URL passe par un proxy
+  (`.../git/owner/repo`) : prendre les **deux derniers segments** du chemin.
+  Ex. : `git remote get-url origin | sed -E 's#\.git$##; s#^.*[/:]([^/]+/[^/]+)$#\1#'`.
+- **`{{VERCEL_PROJECT_URL}}`** = `https://vercel.com/<team>/<projet>` (tableau de
+  bord Vercel). Confirmer le `<team>` (souvent `loangm`) et le nom du projet Vercel.
+  🔤 **Nom de projet Vercel SANS TIRET** : nom du repo en minuscules, sans tiret ni
+  séparateur (`PauseManger` → `pausemanger` → live `https://pausemanger.vercel.app`,
+  dashboard `https://vercel.com/loangm/pausemanger`). Ne pas reprendre un nom
+  auto-suggéré par Vercel s'il ajoute des tirets.
 - Ne garder que les sections pertinentes (ne pas inventer de contenu).
+
+## Étape 3bis — `.gitignore` : adapté au projet + kit versionné
+**a) Créer un `.gitignore` adapté s'il manque (ou le compléter).** Beaucoup de repos
+n'en ont pas → risque de committer `node_modules/`, des builds, des secrets. Mettre
+les règles **utiles à la stack détectée**, et rien d'inutile :
+- Toujours : `node_modules/`, `.env`, `.env.local`, `.env.*.local`, logs (`*.log`).
+- Selon la stack : sortie de build régénérable (`build/`, `dist/`, `.next/`, `out/`,
+  `.svelte-kit/`, `__pycache__/`, `target/`…). Ne PAS en mettre pour une stack absente.
+- Kit (fichiers locaux) : `.claude/kit.config`, `.claude/settings.local.json`,
+  `graphify-out/`.
+- OS/éditeur : `.DS_Store`.
+> ✂️ **Élaguer** : retirer d'un `.gitignore` existant les règles **inutiles** (entrées
+> mortes qui ne correspondent à rien dans le repo) pour le garder court et lisible.
+
+**b) NE PAS masquer le kit (piège fréquent).** Si le `.gitignore` ignore `.claude/`
+ou `CLAUDE.md`, le kit n'est jamais poussé → installation inutile. **Retirer** toute
+règle qui masque `.claude`, `.claude/`, `CLAUDE.md`.
+- Vérifier : `git check-ignore .claude/settings.json CLAUDE.md` ne renvoie **rien**
+  (le kit passe), alors que `git check-ignore .claude/kit.config` renvoie bien le
+  chemin (fichier local ignoré).
 
 ## Étape 4 — Écrire `.claude/kit.config`
 ```bash
 mkdir -p .claude
 cat > .claude/kit.config <<EOF
-DEPLOY_URL=${DEPLOY_URL:-https://nomdurepo.vercel.app}
+DEPLOY_URL=${DEPLOY_URL:-https://nomduprojet.vercel.app}
+VERCEL_URL=${VERCEL_URL:-https://vercel.com/loangm/nomduprojet}
 # DEPLOY_BRANCH=   # laisser vide => auto-détection
 EOF
 ```
 - Demander/confirmer l'URL Vercel de prod (sert au rappel du lien live).
-- 🔤 **URL Vercel SANS TIRET** : nom de projet = nom du repo en minuscules, sans
-  tiret ni séparateur (repo `PauseManger` → `https://pausemanger.vercel.app`).
-  Ne pas reprendre un nom auto-suggéré par Vercel qui ajouterait des tirets.
 
 ## Étape 5 — Déploiement Vercel (selon complexité)
-- 🆕 **1re mise en ligne = MANUELLE** : la toute première fois, créer le projet
-  sur Vercel via *New Project* → import du repo GitHub (config auto-détectée).
-  Ensuite seulement, chaque push sur la branche de prod redéploie automatiquement.
-- **Projet statique simple** : rien à configurer (Vercel sert le dossier).
+- **Mécanisme par défaut = intégration Git Vercel** : le repo doit être **importé
+  une fois** dans Vercel (vercel.com/new → Import → choisir le repo → Deploy).
+  Ensuite chaque push sur la branche de prod **redéploie tout seul**. Si l'équipe
+  Vercel ne contient pas encore le projet, **guider cet import unique**.
+- ⚠️ **En session cloud, ne PAS tenter le CLI Vercel** (`vercel deploy`) :
+  `api.vercel.com` est hors de la liste blanche réseau de la session → la commande
+  échoue (`Host not in allowlist`). Le déploiement passe donc par l'intégration Git
+  (ci-dessus), ou par une session dont la politique réseau autorise Vercel.
+- **Projet statique simple** : rien d'autre à configurer (Vercel sert le dossier).
 - **Projet avec build / variables d'env / dépendances** : prévenir qu'il faudra,
   côté Vercel/GitHub, régler **Build Command**, **Output Directory**, **Install
   Command** et les **Environment Variables**. Proposer un `vercel.json` adapté
   et lister les variables d'env à créer (sans jamais committer de secret).
+- **Adapter le `vercel.json` au type de repo — UNIQUEMENT si le repo le réclame** :
+  - **CRA (Create React App)** → variable d'env **`CI=false`** (sinon un *warning*
+    ESLint fait échouer le build).
+  - **Backend seul** (Express, Fastify, Koa, FastAPI…) → préréglage *framework*
+    backend Vercel ; exporter l'app (ou `app.listen(process.env.PORT)`).
+  - **Monorepo front + back** (plusieurs dossiers déployables, chacun son
+    `package.json`/manifeste) → préréglage **Services** : `experimentalServices`
+    dans `vercel.json`, **chaque service déclare `framework` OU `entrypoint`**, et le
+    `routePrefix` est **retiré** avant d'atteindre le service. Détails + exemple
+    complet : [`references/vercel-services.md`](references/vercel-services.md).
 
 ## Étape 6 — Récap
 Présenter en français : stack retenue, branche de prod, URL, fichiers clés,

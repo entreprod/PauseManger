@@ -3,8 +3,11 @@
 # Le skill /setup le remplit automatiquement ; tu peux aussi l'éditer à la main.
 
 # URL de production rappelée en fin de réponse (lien live Safari iPhone).
-# 🔤 Nom de projet Vercel SANS TIRET (repo `MonRepo` -> https://monrepo.vercel.app).
+# 🔤 Nom de projet Vercel SANS TIRET (repo PauseManger -> https://pausemanger.vercel.app).
 DEPLOY_URL=https://monprojet.vercel.app
+
+# Tableau de bord Vercel du projet (3e lien de fin de réponse).
+VERCEL_URL=https://vercel.com/loangm/monprojet
 
 # (Optionnel) Force la branche de déploiement. Si vide/absent => auto-détection
 # de la branche par défaut du repo (parfois main, parfois master).

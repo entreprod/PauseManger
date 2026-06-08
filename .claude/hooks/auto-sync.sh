@@ -29,10 +29,29 @@ deploy_url() {
   [ -f .claude/kit.config ] || return 0
   sed -n 's/^DEPLOY_URL=//p' .claude/kit.config | head -n1 | tr -d '"'
 }
+# Tableau de bord Vercel du projet (3e lien), lu depuis kit.config.
+vercel_url() {
+  [ -f .claude/kit.config ] || return 0
+  sed -n 's/^VERCEL_URL=//p' .claude/kit.config | head -n1 | tr -d '"'
+}
 # Permet de forcer la branche de déploiement via kit.config (sinon auto-détection).
 forced_branch() {
   [ -f .claude/kit.config ] || return 0
   sed -n 's/^DEPLOY_BRANCH=//p' .claude/kit.config | head -n1 | tr -d '"'
+}
+# URL GitHub du repo. Override possible via REPO_URL dans kit.config ; sinon déduite
+# du remote — y compris en session cloud où l'URL passe par un proxy
+# (`.../git/owner/repo`) : on prend les deux derniers segments du chemin.
+repo_url() {
+  if [ -f .claude/kit.config ]; then
+    local r; r="$(sed -n 's/^REPO_URL=//p' .claude/kit.config | head -n1 | tr -d '"')"
+    [ -n "$r" ] && { printf '%s' "$r"; return 0; }
+  fi
+  local u slug
+  u="$(git remote get-url origin 2>/dev/null)" || return 0
+  [ -n "$u" ] || return 0
+  slug="$(printf '%s' "$u" | sed -E 's#\.git$##; s#^.*[/:]([^/]+/[^/]+)$#\1#')"
+  [ -n "$slug" ] && printf 'https://github.com/%s' "$slug"
 }
 
 # --- Contexte dépôt ---------------------------------------------------------
@@ -41,8 +60,16 @@ REPO_DIR="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || t
 git rev-parse --git-dir >/dev/null 2>&1 || quiet   # pas un dépôt git -> rien
 
 URL="$(deploy_url)"
+REPO="$(repo_url)"
+VERC="$(vercel_url)"
+# Les trois liens (repo GitHub, dashboard Vercel, live), une seule fois en fin de message.
 LINK_MSG=""
-[ -n "$URL" ] && LINK_MSG="  📱 $URL"
+[ -n "$REPO" ] && LINK_MSG="${LINK_MSG}
+🔗 $REPO"
+[ -n "$VERC" ] && LINK_MSG="${LINK_MSG}
+🔗 $VERC"
+[ -n "$URL" ]  && LINK_MSG="${LINK_MSG}
+🔗 $URL"
 
 # --- Détection de la branche de PRODUCTION ----------------------------------
 TARGET_BRANCH="$(forced_branch)"

@@ -34,19 +34,25 @@ repo**. Réponds en **français**.
    - Rejet non-fast-forward : `git fetch` → `git rebase origin/$BRANCH` → repousser.
    - ⚠️ Jamais de `--force`. Jamais de Pull Request (sauf demande explicite).
 7. **Confirmer** — push passé, Vercel redéploie (~1-2 min). **Terminer la réponse
-   par les deux liens, propres et SANS aucun texte autour** (pas de « Voir en
-   live »), GitHub AU-DESSUS du live (ordre imposé par loangm) : le **lien du
-   repo** (`git remote get-url origin`) puis, **juste en dessous**, le **lien
-   live** (`DEPLOY_URL` de `.claude/kit.config`). ⚠️ Les **deux liens concernent
-   LE MÊME projet** — même nom dans les deux URL. 🔤 L'URL Vercel ne prend **pas
-   de tiret** : projet = nom du repo en minuscules sans tiret (repo `PauseManger`
-   → `https://pausemanger.vercel.app`) :
+   par les trois liens** (ordre imposé par loangm) : **repo GitHub**
+   (`git remote get-url origin`), puis **tableau de bord Vercel** (`VERCEL_URL` de
+   `.claude/kit.config`), puis **live** (`DEPLOY_URL`). ⚠️ Les **trois concernent
+   LE MÊME projet** — même `nom_du_projet` partout. **Une seule fois, tout en bas
+   de la réponse — jamais répétés ailleurs** :
    ```
-   🔗 https://github.com/loangm/PauseManger
-   📱 https://pausemanger.vercel.app
+   🔗 https://github.com/loangm/nom_du_projet
+   🔗 https://vercel.com/loangm/nom_du_projet
+   🔗 https://nom_du_projet.vercel.app
    ```
 
 ## Règles
 - Toujours la **branche détectée** (jamais codée en dur), jamais de PR.
 - Messages de commit en **français**, format `type(scope): description`.
 - Ne jamais committer de secret.
+- **Déploiement = push Git** (intégration Vercel). Le projet doit être **importé
+  une fois** dans Vercel pour que le push déclenche le redeploy. **Ne PAS utiliser
+  le CLI Vercel en session cloud** : `api.vercel.com` est hors liste blanche réseau
+  → échec (`Host not in allowlist`).
+- **Monorepo / multi-service** (front+back déployés ensemble) → config Vercel
+  `experimentalServices` (chaque service déclare `framework` ou `entrypoint`,
+  `routePrefix` retiré). Détails : `skills/setup/references/vercel-services.md`.
