@@ -21,5 +21,8 @@ npm-debug.log*
 # Vercel
 .vercel
 
+# Claude Code — réglages locaux (permissions de session, non partagés)
+.claude/settings.local.json
+
 # Divers OS / éditeurs
 .DS_Store

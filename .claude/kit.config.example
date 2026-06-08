@@ -1,0 +1,10 @@
+# kit.config — réglages par projet, lus par les hooks/skills du kit Lodekit.
+# Copie ce fichier en `.claude/kit.config` (sans .example) dans chaque projet.
+# Le skill /setup le remplit automatiquement ; tu peux aussi l'éditer à la main.
+
+# URL de production rappelée en fin de réponse (lien live Safari iPhone).
+DEPLOY_URL=https://mon-projet.vercel.app
+
+# (Optionnel) Force la branche de déploiement. Si vide/absent => auto-détection
+# de la branche par défaut du repo (parfois main, parfois master).
+# DEPLOY_BRANCH=main
