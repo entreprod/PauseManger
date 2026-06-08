@@ -56,3 +56,7 @@ repo**. Réponds en **français**.
 - **Monorepo / multi-service** (front+back déployés ensemble) → config Vercel
   `experimentalServices` (chaque service déclare `framework` ou `entrypoint`,
   `routePrefix` retiré). Détails : `skills/setup/references/vercel-services.md`.
+- 🌐 **Live public (à régler vite)** : après déploiement, vérifier que le lien
+  renvoie **200** à un visiteur non connecté (`curl -I <DEPLOY_URL>`), pas `401/403`.
+  Si protégé → désactiver la **Deployment Protection / Vercel Authentication**
+  (Settings → Deployment Protection), sinon le lien partagé est inutilisable.

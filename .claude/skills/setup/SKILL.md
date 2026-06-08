@@ -144,6 +144,13 @@ EOF
   une fois** dans Vercel (vercel.com/new → Import → choisir le repo → Deploy).
   Ensuite chaque push sur la branche de prod **redéploie tout seul**. Si l'équipe
   Vercel ne contient pas encore le projet, **guider cet import unique**.
+- 🌐 **Lien public (IMPORTANT — à régler vite)** : Vercel active souvent la
+  **Deployment Protection** (*Vercel Authentication*) par défaut → le lien live
+  renvoie **401/403** à tout visiteur non connecté, alors que le kit sert justement
+  à **partager le lien** (iPhone/Safari). Après le 1er déploiement, **vérifier que le
+  live est public** : `curl -I <DEPLOY_URL>` doit renvoyer **200** (pas 401/403). Si
+  protégé → Vercel → projet → **Settings → Deployment Protection** → désactiver
+  **Vercel Authentication** (au moins en *Production*). À vérifier pour **chaque projet**.
 - ⚠️ **En session cloud, ne PAS tenter le CLI Vercel** (`vercel deploy`) :
   `api.vercel.com` est hors de la liste blanche réseau de la session → la commande
   échoue (`Host not in allowlist`). Le déploiement passe donc par l'intégration Git
