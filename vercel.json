@@ -7,7 +7,7 @@
       "framework": "create-react-app"
     },
     "backend": {
-      "root": "backend",
+      "entrypoint": "backend/server.js",
       "routePrefix": "/api"
     }
   }
