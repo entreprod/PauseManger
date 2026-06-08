@@ -95,20 +95,28 @@ choisie, et aller à l'**étape 3**.
 ## Étape 3 — Générer le CLAUDE.md du projet (depuis le template)
 - Lire `CLAUDE.template.md` (à la racine du kit) et le **copier en `CLAUDE.md`**
   à la racine du projet en remplaçant les placeholders avec les infos réelles
-  collectées (nom, stack, hébergeur, URL, branche, carte des fichiers, pièges).
+  collectées : `{{PROJECT_NAME}}`, `{{STACK}}`, `{{HOST}}`, `{{DEPLOY_URL}}`,
+  `{{REPO_URL}}` (= `git remote get-url origin`, format `https://github.com/...`),
+  branche, carte des fichiers, pièges.
 - Ne garder que les sections pertinentes (ne pas inventer de contenu).
 
 ## Étape 4 — Écrire `.claude/kit.config`
 ```bash
 mkdir -p .claude
 cat > .claude/kit.config <<EOF
-DEPLOY_URL=${DEPLOY_URL:-https://NOM-DU-PROJET.vercel.app}
+DEPLOY_URL=${DEPLOY_URL:-https://nomdurepo.vercel.app}
 # DEPLOY_BRANCH=   # laisser vide => auto-détection
 EOF
 ```
 - Demander/confirmer l'URL Vercel de prod (sert au rappel du lien live).
+- 🔤 **URL Vercel SANS TIRET** : nom de projet = nom du repo en minuscules, sans
+  tiret ni séparateur (repo `PauseManger` → `https://pausemanger.vercel.app`).
+  Ne pas reprendre un nom auto-suggéré par Vercel qui ajouterait des tirets.
 
 ## Étape 5 — Déploiement Vercel (selon complexité)
+- 🆕 **1re mise en ligne = MANUELLE** : la toute première fois, créer le projet
+  sur Vercel via *New Project* → import du repo GitHub (config auto-détectée).
+  Ensuite seulement, chaque push sur la branche de prod redéploie automatiquement.
 - **Projet statique simple** : rien à configurer (Vercel sert le dossier).
 - **Projet avec build / variables d'env / dépendances** : prévenir qu'il faudra,
   côté Vercel/GitHub, régler **Build Command**, **Output Directory**, **Install

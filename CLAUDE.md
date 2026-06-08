@@ -10,16 +10,20 @@ session (y compris les sessions cloud depuis l'iPhone).
 
 ## 🌍 Déploiement & langue
 - **Langue** : répondre, commenter et écrire l'interface en **français**.
-- **Production** : https://pause-manger.vercel.app — hébergé sur **Vercel**,
+- **Production** : https://pausemanger.vercel.app — hébergé sur **Vercel**,
   redéployé automatiquement à chaque push sur la branche de prod.
 - **Stack** : React 18.3 (Create React App) + React Router 7 + Leaflet/React-Leaflet
   côté frontend ; **Express 4** (JWT + bcryptjs) côté backend. Pas de base de
   données (démo) : comptes pré-écrits + commandes en localStorage.
 
 ## 🔗 À la fin de CHAQUE réponse
-📱 Voir en live : https://pause-manger.vercel.app
+Toujours terminer par **les deux liens, propres et SANS aucun texte autour**
+(GitHub au-dessus, live en dessous) :
 
-*(Un hook `Stop` le réaffiche aussi automatiquement, en filet de sécurité.)*
+🔗 https://github.com/loangm/PauseManger
+📱 https://pausemanger.vercel.app
+
+*(Un hook `Stop` réaffiche le lien live automatiquement, en filet de sécurité.)*
 
 ## 🔁 Workflow Git OBLIGATOIRE (à chaque modif de code)
 1. `git add` + `git commit` — message clair en **français**, format
@@ -33,7 +37,7 @@ session (y compris les sessions cloud depuis l'iPhone).
    - Échec réseau : backoff 2s/4s/8s/16s. Rejet non-fast-forward :
      `git fetch` → `git rebase origin/$BRANCH` → repousser. Jamais de `--force`.
 3. **Pas de Pull Request** — merge direct, sauf demande explicite.
-4. Vercel redéploie tout seul (~1-2 min) sur https://pause-manger.vercel.app.
+4. Vercel redéploie tout seul (~1-2 min) sur https://pausemanger.vercel.app.
 
 > ⚙️ Si une session cloud impose une branche dédiée (`claude/...`), le push direct
 > sur la branche de prod est explicitement autorisé pour ce repo.

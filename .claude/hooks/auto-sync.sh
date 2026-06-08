@@ -42,7 +42,7 @@ git rev-parse --git-dir >/dev/null 2>&1 || quiet   # pas un dépôt git -> rien
 
 URL="$(deploy_url)"
 LINK_MSG=""
-[ -n "$URL" ] && LINK_MSG="  📱 Voir en live : $URL"
+[ -n "$URL" ] && LINK_MSG="  📱 $URL"
 
 # --- Détection de la branche de PRODUCTION ----------------------------------
 TARGET_BRANCH="$(forced_branch)"

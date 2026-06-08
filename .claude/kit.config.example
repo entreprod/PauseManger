@@ -3,7 +3,8 @@
 # Le skill /setup le remplit automatiquement ; tu peux aussi l'éditer à la main.
 
 # URL de production rappelée en fin de réponse (lien live Safari iPhone).
-DEPLOY_URL=https://mon-projet.vercel.app
+# 🔤 Nom de projet Vercel SANS TIRET (repo `MonRepo` -> https://monrepo.vercel.app).
+DEPLOY_URL=https://monprojet.vercel.app
 
 # (Optionnel) Force la branche de déploiement. Si vide/absent => auto-détection
 # de la branche par défaut du repo (parfois main, parfois master).
