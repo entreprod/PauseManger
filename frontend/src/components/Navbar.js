@@ -37,7 +37,7 @@ const Navbar = () => {
 
   const toggleDark = () => {
     if (isDark) {
-      setTheme(localStorage.getItem('pausemanger-prev-theme') || 'gourmand');
+      setTheme(localStorage.getItem('pausemanger-prev-theme') || 'lavande');
     } else {
       localStorage.setItem('pausemanger-prev-theme', theme);
       setTheme('sombre');
@@ -69,7 +69,7 @@ const Navbar = () => {
             </button>
             {open && (
               <div className="theme-menu">
-                <div className="theme-menu-title">Choisis ton style ✨</div>
+                <div className="theme-menu-title">Teste une couleur ✨</div>
                 {themes.map((t) => (
                   <button
                     key={t.id}

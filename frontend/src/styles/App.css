@@ -14,77 +14,66 @@
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 1) 🍅 Gourmand chaleureux (défaut) */
+/* ===== Palettes candidates (TEST live) — douces & hors marché =====
+   La goutte de la navbar permet de toutes les essayer. Une fois le choix fait,
+   on garde UNE seule palette + le toggle clair/sombre, et on retire la goutte. */
+
 :root,
-:root[data-theme='gourmand'] {
-  --bg: #fff7f0;
-  --bg-elev: #ffffff;
-  --bg-soft: #fdeee3;
-  --text: #2b2118;
-  --text-muted: #94806e;
-  --border: #f1e1d2;
-  --shadow: 0 8px 24px rgba(180, 90, 40, 0.12);
-  --shadow-hover: 0 16px 40px rgba(180, 90, 40, 0.2);
-  --accent: #ff5436;
-  --accent-strong: #e23c1f;
-  --accent-soft: #ffe7df;
-  --on-accent: #ffffff;
-  --header-bg: rgba(255, 247, 240, 0.85);
-  --r: 16px;
+:root[data-theme='lavande'] {
+  --bg:#f6f4fd; --bg-elev:#ffffff; --bg-soft:#efeafb; --text:#2a2433; --text-muted:#8b85a3;
+  --border:#e7e1f5; --shadow:0 8px 24px rgba(90,72,171,.14); --shadow-hover:0 16px 40px rgba(90,72,171,.22);
+  --accent:#6f5cc4; --accent-strong:#5a48ab; --accent-soft:#ece8fa; --on-accent:#ffffff;
+  --header-bg:rgba(246,244,253,.85); --r:16px;
+}
+:root[data-theme='glycine'] {
+  --bg:#f7f5fc; --bg-elev:#ffffff; --bg-soft:#f0eaf9; --text:#2a2433; --text-muted:#8d85a0;
+  --border:#e8e1f3; --shadow:0 8px 24px rgba(104,80,160,.14); --shadow-hover:0 16px 40px rgba(104,80,160,.22);
+  --accent:#7d63b8; --accent-strong:#6850a0; --accent-soft:#ede8f7; --on-accent:#ffffff;
+  --header-bg:rgba(247,245,252,.85); --r:16px;
+}
+:root[data-theme='mauve'] {
+  --bg:#f9f5fb; --bg-elev:#ffffff; --bg-soft:#f4ecf6; --text:#2c2333; --text-muted:#978aa0;
+  --border:#ecdff0; --shadow:0 8px 24px rgba(116,80,138,.14); --shadow-hover:0 16px 40px rgba(116,80,138,.22);
+  --accent:#8a5fa3; --accent-strong:#74508a; --accent-soft:#f1e8f4; --on-accent:#ffffff;
+  --header-bg:rgba(249,245,251,.85); --r:16px;
+}
+:root[data-theme='prune'] {
+  --bg:#faf5f9; --bg-elev:#ffffff; --bg-soft:#f6ecf3; --text:#2e2330; --text-muted:#9a8593;
+  --border:#f0dfeb; --shadow:0 8px 24px rgba(116,63,105,.15); --shadow-hover:0 16px 40px rgba(116,63,105,.24);
+  --accent:#8a4f7d; --accent-strong:#743f69; --accent-soft:#f4e8f1; --on-accent:#ffffff;
+  --header-bg:rgba(250,245,249,.85); --r:16px;
+}
+:root[data-theme='aubergine'] {
+  --bg:#f8f5f9; --bg-elev:#ffffff; --bg-soft:#f2ecf3; --text:#2a2430; --text-muted:#8d8392;
+  --border:#e8dfe9; --shadow:0 8px 24px rgba(89,61,95,.15); --shadow-hover:0 16px 40px rgba(89,61,95,.24);
+  --accent:#6d4b73; --accent-strong:#593d5f; --accent-soft:#efe8f0; --on-accent:#ffffff;
+  --header-bg:rgba(248,245,249,.85); --r:16px;
+}
+:root[data-theme='periwinkle'] {
+  --bg:#f5f6fd; --bg-elev:#ffffff; --bg-soft:#edeffb; --text:#262838; --text-muted:#84899f;
+  --border:#e0e4f4; --shadow:0 8px 24px rgba(79,90,168,.14); --shadow-hover:0 16px 40px rgba(79,90,168,.22);
+  --accent:#5f6cc0; --accent-strong:#4f5aa8; --accent-soft:#e9ecfa; --on-accent:#ffffff;
+  --header-bg:rgba(245,246,253,.85); --r:16px;
+}
+:root[data-theme='indigo'] {
+  --bg:#f6f6fc; --bg-elev:#ffffff; --bg-soft:#eeeefa; --text:#262636; --text-muted:#85839c;
+  --border:#e1e1f2; --shadow:0 8px 24px rgba(76,74,152,.14); --shadow-hover:0 16px 40px rgba(76,74,152,.22);
+  --accent:#5d5bb0; --accent-strong:#4c4a98; --accent-soft:#e9e9f7; --on-accent:#ffffff;
+  --header-bg:rgba(246,246,252,.85); --r:16px;
+}
+:root[data-theme='rose'] {
+  --bg:#fdf5f8; --bg-elev:#ffffff; --bg-soft:#f9ecf1; --text:#33262c; --text-muted:#a08793;
+  --border:#f3dde6; --shadow:0 8px 24px rgba(143,72,99,.15); --shadow-hover:0 16px 40px rgba(143,72,99,.24);
+  --accent:#a85a78; --accent-strong:#8f4863; --accent-soft:#f8e7ee; --on-accent:#ffffff;
+  --header-bg:rgba(253,245,248,.85); --r:16px;
 }
 
-/* 2) ⬜ Premium épuré */
-:root[data-theme='epure'] {
-  --bg: #ffffff;
-  --bg-elev: #ffffff;
-  --bg-soft: #f5f7f9;
-  --text: #14181f;
-  --text-muted: #707a89;
-  --border: #e8ebef;
-  --shadow: 0 6px 20px rgba(20, 24, 31, 0.07);
-  --shadow-hover: 0 14px 34px rgba(20, 24, 31, 0.12);
-  --accent: #00a884;
-  --accent-strong: #008f70;
-  --accent-soft: #def7ef;
-  --on-accent: #ffffff;
-  --header-bg: rgba(255, 255, 255, 0.85);
-  --r: 12px;
-}
-
-/* 3) 🌈 Vibrant ludique */
-:root[data-theme='vibrant'] {
-  --bg: #fdf4ff;
-  --bg-elev: #ffffff;
-  --bg-soft: #f6e9ff;
-  --text: #2a1a3a;
-  --text-muted: #9079a6;
-  --border: #f0dcff;
-  --shadow: 0 10px 28px rgba(140, 60, 200, 0.16);
-  --shadow-hover: 0 18px 44px rgba(140, 60, 200, 0.28);
-  --accent: #8b5cf6;
-  --accent-strong: #7c3aed;
-  --accent-soft: #efe4ff;
-  --on-accent: #ffffff;
-  --header-bg: rgba(253, 244, 255, 0.85);
-  --r: 22px;
-}
-
-/* 4) 🌙 Sombre élégant */
+/* 🌙 Sombre — accent violet doux (sera accordé à la palette finale) */
 :root[data-theme='sombre'] {
-  --bg: #0f1115;
-  --bg-elev: #1a1d24;
-  --bg-soft: #20242d;
-  --text: #f3f4f6;
-  --text-muted: #9aa3b2;
-  --border: #2a2f3a;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  --shadow-hover: 0 18px 46px rgba(0, 0, 0, 0.65);
-  --accent: #ff6b4a;
-  --accent-strong: #ff5436;
-  --accent-soft: #2a2018;
-  --on-accent: #ffffff;
-  --header-bg: rgba(15, 17, 21, 0.8);
-  --r: 16px;
+  --bg:#0f1115; --bg-elev:#1a1d24; --bg-soft:#20242d; --text:#f3f4f6; --text-muted:#9aa3b2;
+  --border:#2a2f3a; --shadow:0 10px 30px rgba(0,0,0,.5); --shadow-hover:0 18px 46px rgba(0,0,0,.65);
+  --accent:#a78bfa; --accent-strong:#8b7fd6; --accent-soft:#262236; --on-accent:#ffffff;
+  --header-bg:rgba(15,17,21,.8); --r:16px;
 }
 
 * { box-sizing: border-box; }
