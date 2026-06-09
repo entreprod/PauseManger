@@ -100,6 +100,9 @@ choisie, et aller à l'**étape 3**.
   du remote — **même en session cloud** où l'URL passe par un proxy
   (`.../git/owner/repo`) : prendre les **deux derniers segments** du chemin.
   Ex. : `git remote get-url origin | sed -E 's#\.git$##; s#^.*[/:]([^/]+/[^/]+)$#\1#'`.
+  🔡 **Forcer en minuscules** le lien de fin (ajouter `| tr A-Z a-z`) : aucun lien
+  de fin de réponse ne doit contenir de majuscule (`.../Logenda` → `.../logenda`).
+  Les URLs GitHub sont insensibles à la casse, donc la minuscule marche toujours.
 - **`{{VERCEL_PROJECT_URL}}`** = `https://vercel.com/<team>/<projet>` (tableau de
   bord Vercel). Confirmer le `<team>` (souvent `loangm`) et le nom du projet Vercel.
   🔤 **Nom de projet Vercel SANS TIRET** : nom du repo en minuscules, sans tiret ni
@@ -148,8 +151,11 @@ EOF
   **Deployment Protection** (*Vercel Authentication*) par défaut → le lien live
   renvoie **401/403** à tout visiteur non connecté, alors que le kit sert justement
   à **partager le lien** (iPhone/Safari). Après le 1er déploiement, **vérifier que le
-  live est public** : `curl -I <DEPLOY_URL>` doit renvoyer **200** (pas 401/403). Si
-  protégé → Vercel → projet → **Settings → Deployment Protection** → désactiver
+  live est public** (doit renvoyer **200**, pas 401/403) :
+  - **local** → `curl -I <DEPLOY_URL>` ;
+  - **cloud** (curl bloqué par l'allowlist) → MCP Vercel **`web_fetch_vercel_url`**
+    (⚠️ peut contourner la protection → pour l'accès anonyme, confirmer en **onglet privé**).
+  Si protégé → Vercel → projet → **Settings → Deployment Protection** → désactiver
   **Vercel Authentication** (au moins en *Production*). À vérifier pour **chaque projet**.
 - ⚠️ **En session cloud, ne PAS tenter le CLI Vercel** (`vercel deploy`) :
   `api.vercel.com` est hors de la liste blanche réseau de la session → la commande

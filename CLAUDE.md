@@ -27,10 +27,11 @@ session (y compris les sessions cloud depuis l'iPhone).
 ## 🔗 Liens en fin de réponse
 Donner les **trois liens du projet** — dans l'ordre : **GitHub** (repo), **tableau
 de bord Vercel**, puis **live** — **une SEULE fois**, tout en bas.
+🔡 **Tout en minuscules** (les URLs GitHub sont insensibles à la casse).
 ⚠️ **Anti-répétition** : jamais deux fois dans la même réponse ; ne PAS les réafficher
 sur une réponse de suivi courte / un simple accusé de réception.
 
-🔗 https://github.com/loangm/PauseManger
+🔗 https://github.com/loangm/pausemanger
 🔗 https://vercel.com/loangm/pausemanger
 🔗 https://pausemanger.vercel.app
 
