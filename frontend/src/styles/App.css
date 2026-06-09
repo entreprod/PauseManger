@@ -14,66 +14,66 @@
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ===== Palettes candidates (TEST live) — douces & hors marché =====
+/* ===== Palettes candidates ORANGE (TEST live) =====
    La goutte de la navbar permet de toutes les essayer. Une fois le choix fait,
    on garde UNE seule palette + le toggle clair/sombre, et on retire la goutte. */
 
 :root,
-:root[data-theme='lavande'] {
-  --bg:#f6f4fd; --bg-elev:#ffffff; --bg-soft:#efeafb; --text:#2a2433; --text-muted:#8b85a3;
-  --border:#e7e1f5; --shadow:0 8px 24px rgba(90,72,171,.14); --shadow-hover:0 16px 40px rgba(90,72,171,.22);
-  --accent:#6f5cc4; --accent-strong:#5a48ab; --accent-soft:#ece8fa; --on-accent:#ffffff;
-  --header-bg:rgba(246,244,253,.85); --r:16px;
+:root[data-theme='mandarine'] {
+  --bg:#fff8f1; --bg-elev:#ffffff; --bg-soft:#ffeede; --text:#2b1f16; --text-muted:#9a8270;
+  --border:#f6e3d2; --shadow:0 8px 24px rgba(190,90,30,.14); --shadow-hover:0 16px 40px rgba(190,90,30,.22);
+  --accent:#f97316; --accent-strong:#ea580c; --accent-soft:#ffedd5; --on-accent:#ffffff;
+  --header-bg:rgba(255,248,241,.85); --r:16px;
 }
-:root[data-theme='glycine'] {
-  --bg:#f7f5fc; --bg-elev:#ffffff; --bg-soft:#f0eaf9; --text:#2a2433; --text-muted:#8d85a0;
-  --border:#e8e1f3; --shadow:0 8px 24px rgba(104,80,160,.14); --shadow-hover:0 16px 40px rgba(104,80,160,.22);
-  --accent:#7d63b8; --accent-strong:#6850a0; --accent-soft:#ede8f7; --on-accent:#ffffff;
-  --header-bg:rgba(247,245,252,.85); --r:16px;
+:root[data-theme='tangerine'] {
+  --bg:#fff7ee; --bg-elev:#ffffff; --bg-soft:#ffe9d6; --text:#2b1f16; --text-muted:#9a8270;
+  --border:#f7e1cd; --shadow:0 8px 24px rgba(220,90,0,.14); --shadow-hover:0 16px 40px rgba(220,90,0,.22);
+  --accent:#ff6a00; --accent-strong:#e85d00; --accent-soft:#ffe8d1; --on-accent:#ffffff;
+  --header-bg:rgba(255,247,238,.85); --r:16px;
 }
-:root[data-theme='mauve'] {
-  --bg:#f9f5fb; --bg-elev:#ffffff; --bg-soft:#f4ecf6; --text:#2c2333; --text-muted:#978aa0;
-  --border:#ecdff0; --shadow:0 8px 24px rgba(116,80,138,.14); --shadow-hover:0 16px 40px rgba(116,80,138,.22);
-  --accent:#8a5fa3; --accent-strong:#74508a; --accent-soft:#f1e8f4; --on-accent:#ffffff;
-  --header-bg:rgba(249,245,251,.85); --r:16px;
+:root[data-theme='corail'] {
+  --bg:#fff6f3; --bg-elev:#ffffff; --bg-soft:#ffe9e2; --text:#2b1d18; --text-muted:#9c8178;
+  --border:#f7ddd4; --shadow:0 8px 24px rgba(220,80,50,.14); --shadow-hover:0 16px 40px rgba(220,80,50,.22);
+  --accent:#fb6f52; --accent-strong:#ed5638; --accent-soft:#ffe7df; --on-accent:#ffffff;
+  --header-bg:rgba(255,246,243,.85); --r:16px;
 }
-:root[data-theme='prune'] {
-  --bg:#faf5f9; --bg-elev:#ffffff; --bg-soft:#f6ecf3; --text:#2e2330; --text-muted:#9a8593;
-  --border:#f0dfeb; --shadow:0 8px 24px rgba(116,63,105,.15); --shadow-hover:0 16px 40px rgba(116,63,105,.24);
-  --accent:#8a4f7d; --accent-strong:#743f69; --accent-soft:#f4e8f1; --on-accent:#ffffff;
-  --header-bg:rgba(250,245,249,.85); --r:16px;
+:root[data-theme='abricot'] {
+  --bg:#fff7f2; --bg-elev:#ffffff; --bg-soft:#ffe9dd; --text:#2b1f18; --text-muted:#9c8474;
+  --border:#f6e0d3; --shadow:0 8px 24px rgba(200,110,60,.14); --shadow-hover:0 16px 40px rgba(200,110,60,.22);
+  --accent:#ef8354; --accent-strong:#db6c3c; --accent-soft:#fce7da; --on-accent:#ffffff;
+  --header-bg:rgba(255,247,242,.85); --r:16px;
 }
-:root[data-theme='aubergine'] {
-  --bg:#f8f5f9; --bg-elev:#ffffff; --bg-soft:#f2ecf3; --text:#2a2430; --text-muted:#8d8392;
-  --border:#e8dfe9; --shadow:0 8px 24px rgba(89,61,95,.15); --shadow-hover:0 16px 40px rgba(89,61,95,.24);
-  --accent:#6d4b73; --accent-strong:#593d5f; --accent-soft:#efe8f0; --on-accent:#ffffff;
-  --header-bg:rgba(248,245,249,.85); --r:16px;
+:root[data-theme='ambre'] {
+  --bg:#fff9ee; --bg-elev:#ffffff; --bg-soft:#fdefd6; --text:#2a2012; --text-muted:#988269;
+  --border:#f3e3c8; --shadow:0 8px 24px rgba(200,140,20,.14); --shadow-hover:0 16px 40px rgba(200,140,20,.22);
+  --accent:#e8920c; --accent-strong:#cf7d00; --accent-soft:#fdeccb; --on-accent:#ffffff;
+  --header-bg:rgba(255,249,238,.85); --r:16px;
 }
-:root[data-theme='periwinkle'] {
-  --bg:#f5f6fd; --bg-elev:#ffffff; --bg-soft:#edeffb; --text:#262838; --text-muted:#84899f;
-  --border:#e0e4f4; --shadow:0 8px 24px rgba(79,90,168,.14); --shadow-hover:0 16px 40px rgba(79,90,168,.22);
-  --accent:#5f6cc0; --accent-strong:#4f5aa8; --accent-soft:#e9ecfa; --on-accent:#ffffff;
-  --header-bg:rgba(245,246,253,.85); --r:16px;
+:root[data-theme='citrouille'] {
+  --bg:#fff5ee; --bg-elev:#ffffff; --bg-soft:#ffe6d4; --text:#2a1c12; --text-muted:#997f6b;
+  --border:#f6dcc8; --shadow:0 8px 24px rgba(210,80,20,.14); --shadow-hover:0 16px 40px rgba(210,80,20,.22);
+  --accent:#ea580c; --accent-strong:#c2410c; --accent-soft:#ffe1cc; --on-accent:#ffffff;
+  --header-bg:rgba(255,245,238,.85); --r:16px;
 }
-:root[data-theme='indigo'] {
-  --bg:#f6f6fc; --bg-elev:#ffffff; --bg-soft:#eeeefa; --text:#262636; --text-muted:#85839c;
-  --border:#e1e1f2; --shadow:0 8px 24px rgba(76,74,152,.14); --shadow-hover:0 16px 40px rgba(76,74,152,.22);
-  --accent:#5d5bb0; --accent-strong:#4c4a98; --accent-soft:#e9e9f7; --on-accent:#ffffff;
-  --header-bg:rgba(246,246,252,.85); --r:16px;
+:root[data-theme='terracotta'] {
+  --bg:#fbf5f1; --bg-elev:#ffffff; --bg-soft:#f4e6dc; --text:#2a1d16; --text-muted:#94806e;
+  --border:#eddccf; --shadow:0 8px 24px rgba(170,80,45,.14); --shadow-hover:0 16px 40px rgba(170,80,45,.22);
+  --accent:#c75b39; --accent-strong:#a84a2c; --accent-soft:#f6e2d8; --on-accent:#ffffff;
+  --header-bg:rgba(251,245,241,.85); --r:16px;
 }
-:root[data-theme='rose'] {
-  --bg:#fdf5f8; --bg-elev:#ffffff; --bg-soft:#f9ecf1; --text:#33262c; --text-muted:#a08793;
-  --border:#f3dde6; --shadow:0 8px 24px rgba(143,72,99,.15); --shadow-hover:0 16px 40px rgba(143,72,99,.24);
-  --accent:#a85a78; --accent-strong:#8f4863; --accent-soft:#f8e7ee; --on-accent:#ffffff;
-  --header-bg:rgba(253,245,248,.85); --r:16px;
+:root[data-theme='rouille'] {
+  --bg:#faf4ee; --bg-elev:#ffffff; --bg-soft:#f2e3d5; --text:#291c13; --text-muted:#917c68;
+  --border:#ebd9c8; --shadow:0 8px 24px rgba(150,70,30,.15); --shadow-hover:0 16px 40px rgba(150,70,30,.24);
+  --accent:#b05a2c; --accent-strong:#934820; --accent-soft:#f1ddcf; --on-accent:#ffffff;
+  --header-bg:rgba(250,244,238,.85); --r:16px;
 }
 
-/* 🌙 Sombre — accent violet doux (sera accordé à la palette finale) */
+/* 🌙 Sombre — accent orange (s'accorde au thème orange) */
 :root[data-theme='sombre'] {
-  --bg:#0f1115; --bg-elev:#1a1d24; --bg-soft:#20242d; --text:#f3f4f6; --text-muted:#9aa3b2;
-  --border:#2a2f3a; --shadow:0 10px 30px rgba(0,0,0,.5); --shadow-hover:0 18px 46px rgba(0,0,0,.65);
-  --accent:#a78bfa; --accent-strong:#8b7fd6; --accent-soft:#262236; --on-accent:#ffffff;
-  --header-bg:rgba(15,17,21,.8); --r:16px;
+  --bg:#14110d; --bg-elev:#201b15; --bg-soft:#2a241c; --text:#f5f1ec; --text-muted:#b3a594;
+  --border:#352d23; --shadow:0 10px 30px rgba(0,0,0,.5); --shadow-hover:0 18px 46px rgba(0,0,0,.65);
+  --accent:#ff7a52; --accent-strong:#ff5e30; --accent-soft:#2e2014; --on-accent:#ffffff;
+  --header-bg:rgba(20,17,13,.82); --r:16px;
 }
 
 * { box-sizing: border-box; }

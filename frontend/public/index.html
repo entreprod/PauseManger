@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f6f4fd" id="theme-color-meta" />
+    <meta name="theme-color" content="#fff8f1" id="theme-color-meta" />
     <meta name="description" content="PauseManger — commande tes plats préférés et fais-toi livrer en un éclair." />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
@@ -23,12 +23,12 @@
       // rendu — évite le flash et garde la barre du haut iPhone en phase avec le
       // thème choisi (clair/sombre) dès le 1er paint.
       (function () {
-        var COLORS = { lavande:'#f6f4fd', glycine:'#f7f5fc', mauve:'#f9f5fb', prune:'#faf5f9', aubergine:'#f8f5f9', periwinkle:'#f5f6fd', indigo:'#f6f6fc', rose:'#fdf5f8', sombre:'#0f1115' };
-        var t = 'lavande';
-        try { t = localStorage.getItem('pausemanger-theme') || 'lavande'; } catch (e) {}
+        var COLORS = { mandarine:'#fff8f1', tangerine:'#fff7ee', corail:'#fff6f3', abricot:'#fff7f2', ambre:'#fff9ee', citrouille:'#fff5ee', terracotta:'#fbf5f1', rouille:'#faf4ee', sombre:'#14110d' };
+        var t = 'mandarine';
+        try { t = localStorage.getItem('pausemanger-theme') || 'mandarine'; } catch (e) {}
         document.documentElement.setAttribute('data-theme', t);
         var m = document.getElementById('theme-color-meta');
-        if (m) m.setAttribute('content', COLORS[t] || '#f6f4fd');
+        if (m) m.setAttribute('content', COLORS[t] || '#fff8f1');
       })();
     </script>
   </head>

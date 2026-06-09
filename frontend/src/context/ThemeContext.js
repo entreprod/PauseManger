@@ -1,22 +1,21 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 
-// 8 palettes candidates à tester en live (douces, hors marché livraison).
-// La goutte de la navbar sert de testeur temporaire.
+// 8 palettes ORANGE à tester en live. La goutte de la navbar sert de testeur.
 export const THEMES = [
-  { id: 'lavande',    label: 'Lavande',     emoji: '🪻', color: '#6f5cc4' },
-  { id: 'glycine',    label: 'Glycine',     emoji: '💜', color: '#7d63b8' },
-  { id: 'mauve',      label: 'Mauve',       emoji: '🔮', color: '#8a5fa3' },
-  { id: 'prune',      label: 'Prune',       emoji: '🍇', color: '#8a4f7d' },
-  { id: 'aubergine',  label: 'Aubergine',   emoji: '🍆', color: '#6d4b73' },
-  { id: 'periwinkle', label: 'Periwinkle',  emoji: '🌌', color: '#5f6cc0' },
-  { id: 'indigo',     label: 'Indigo doux', emoji: '🫐', color: '#5d5bb0' },
-  { id: 'rose',       label: 'Vieux rose',  emoji: '🌸', color: '#a85a78' },
+  { id: 'mandarine',  label: 'Mandarine',  emoji: '🍊', color: '#f97316' },
+  { id: 'tangerine',  label: 'Tangerine',  emoji: '🔆', color: '#ff6a00' },
+  { id: 'corail',     label: 'Corail',     emoji: '🪸', color: '#fb6f52' },
+  { id: 'abricot',    label: 'Abricot',    emoji: '🍑', color: '#ef8354' },
+  { id: 'ambre',      label: 'Ambre / miel', emoji: '🍯', color: '#e8920c' },
+  { id: 'citrouille', label: 'Citrouille', emoji: '🎃', color: '#ea580c' },
+  { id: 'terracotta', label: 'Terracotta', emoji: '🧱', color: '#c75b39' },
+  { id: 'rouille',    label: 'Rouille',    emoji: '🍂', color: '#b05a2c' },
 ];
 
 const THEME_COLORS = {
-  lavande: '#f6f4fd', glycine: '#f7f5fc', mauve: '#f9f5fb', prune: '#faf5f9',
-  aubergine: '#f8f5f9', periwinkle: '#f5f6fd', indigo: '#f6f6fc', rose: '#fdf5f8',
-  sombre: '#0f1115',
+  mandarine: '#fff8f1', tangerine: '#fff7ee', corail: '#fff6f3', abricot: '#fff7f2',
+  ambre: '#fff9ee', citrouille: '#fff5ee', terracotta: '#fbf5f1', rouille: '#faf4ee',
+  sombre: '#14110d',
 };
 
 const ThemeContext = createContext();
@@ -25,7 +24,7 @@ export const ThemeProvider = ({ children }) => {
   const VALID = Object.keys(THEME_COLORS);
   const [theme, setThemeState] = useState(() => {
     const saved = localStorage.getItem('pausemanger-theme');
-    return saved && VALID.includes(saved) ? saved : 'lavande';
+    return saved && VALID.includes(saved) ? saved : 'mandarine';
   });
 
   useEffect(() => {

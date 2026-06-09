@@ -37,7 +37,7 @@ const Navbar = () => {
 
   const toggleDark = () => {
     if (isDark) {
-      setTheme(localStorage.getItem('pausemanger-prev-theme') || 'lavande');
+      setTheme(localStorage.getItem('pausemanger-prev-theme') || 'mandarine');
     } else {
       localStorage.setItem('pausemanger-prev-theme', theme);
       setTheme('sombre');
