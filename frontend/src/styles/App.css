@@ -14,65 +14,18 @@
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ===== Palettes candidates ORANGE (TEST live) =====
-   La goutte de la navbar permet de toutes les essayer. Une fois le choix fait,
-   on garde UNE seule palette + le toggle clair/sombre, et on retire la goutte. */
-
+/* ===== Thème PauseManger — Corail (clair) + Sombre ===== */
 :root,
-:root[data-theme='mandarine'] {
-  --bg:#fff8f1; --bg-elev:#ffffff; --bg-soft:#ffeede; --text:#2b1f16; --text-muted:#9a8270;
-  --border:#f6e3d2; --shadow:0 8px 24px rgba(190,90,30,.14); --shadow-hover:0 16px 40px rgba(190,90,30,.22);
-  --accent:#f97316; --accent-strong:#ea580c; --accent-soft:#ffedd5; --on-accent:#ffffff;
-  --header-bg:rgba(255,248,241,.85); --r:16px;
-}
-:root[data-theme='tangerine'] {
-  --bg:#fff7ee; --bg-elev:#ffffff; --bg-soft:#ffe9d6; --text:#2b1f16; --text-muted:#9a8270;
-  --border:#f7e1cd; --shadow:0 8px 24px rgba(220,90,0,.14); --shadow-hover:0 16px 40px rgba(220,90,0,.22);
-  --accent:#ff6a00; --accent-strong:#e85d00; --accent-soft:#ffe8d1; --on-accent:#ffffff;
-  --header-bg:rgba(255,247,238,.85); --r:16px;
-}
 :root[data-theme='corail'] {
   --bg:#fff6f3; --bg-elev:#ffffff; --bg-soft:#ffe9e2; --text:#2b1d18; --text-muted:#9c8178;
   --border:#f7ddd4; --shadow:0 8px 24px rgba(220,80,50,.14); --shadow-hover:0 16px 40px rgba(220,80,50,.22);
   --accent:#fb6f52; --accent-strong:#ed5638; --accent-soft:#ffe7df; --on-accent:#ffffff;
   --header-bg:rgba(255,246,243,.85); --r:16px;
 }
-:root[data-theme='abricot'] {
-  --bg:#fff7f2; --bg-elev:#ffffff; --bg-soft:#ffe9dd; --text:#2b1f18; --text-muted:#9c8474;
-  --border:#f6e0d3; --shadow:0 8px 24px rgba(200,110,60,.14); --shadow-hover:0 16px 40px rgba(200,110,60,.22);
-  --accent:#ef8354; --accent-strong:#db6c3c; --accent-soft:#fce7da; --on-accent:#ffffff;
-  --header-bg:rgba(255,247,242,.85); --r:16px;
-}
-:root[data-theme='ambre'] {
-  --bg:#fff9ee; --bg-elev:#ffffff; --bg-soft:#fdefd6; --text:#2a2012; --text-muted:#988269;
-  --border:#f3e3c8; --shadow:0 8px 24px rgba(200,140,20,.14); --shadow-hover:0 16px 40px rgba(200,140,20,.22);
-  --accent:#e8920c; --accent-strong:#cf7d00; --accent-soft:#fdeccb; --on-accent:#ffffff;
-  --header-bg:rgba(255,249,238,.85); --r:16px;
-}
-:root[data-theme='citrouille'] {
-  --bg:#fff5ee; --bg-elev:#ffffff; --bg-soft:#ffe6d4; --text:#2a1c12; --text-muted:#997f6b;
-  --border:#f6dcc8; --shadow:0 8px 24px rgba(210,80,20,.14); --shadow-hover:0 16px 40px rgba(210,80,20,.22);
-  --accent:#ea580c; --accent-strong:#c2410c; --accent-soft:#ffe1cc; --on-accent:#ffffff;
-  --header-bg:rgba(255,245,238,.85); --r:16px;
-}
-:root[data-theme='terracotta'] {
-  --bg:#fbf5f1; --bg-elev:#ffffff; --bg-soft:#f4e6dc; --text:#2a1d16; --text-muted:#94806e;
-  --border:#eddccf; --shadow:0 8px 24px rgba(170,80,45,.14); --shadow-hover:0 16px 40px rgba(170,80,45,.22);
-  --accent:#c75b39; --accent-strong:#a84a2c; --accent-soft:#f6e2d8; --on-accent:#ffffff;
-  --header-bg:rgba(251,245,241,.85); --r:16px;
-}
-:root[data-theme='rouille'] {
-  --bg:#faf4ee; --bg-elev:#ffffff; --bg-soft:#f2e3d5; --text:#291c13; --text-muted:#917c68;
-  --border:#ebd9c8; --shadow:0 8px 24px rgba(150,70,30,.15); --shadow-hover:0 16px 40px rgba(150,70,30,.24);
-  --accent:#b05a2c; --accent-strong:#934820; --accent-soft:#f1ddcf; --on-accent:#ffffff;
-  --header-bg:rgba(250,244,238,.85); --r:16px;
-}
-
-/* 🌙 Sombre — accent orange (s'accorde au thème orange) */
 :root[data-theme='sombre'] {
   --bg:#14110d; --bg-elev:#201b15; --bg-soft:#2a241c; --text:#f5f1ec; --text-muted:#b3a594;
   --border:#352d23; --shadow:0 10px 30px rgba(0,0,0,.5); --shadow-hover:0 18px 46px rgba(0,0,0,.65);
-  --accent:#ff7a52; --accent-strong:#ff5e30; --accent-soft:#2e2014; --on-accent:#ffffff;
+  --accent:#ff7e63; --accent-strong:#fb6f52; --accent-soft:#2c1c17; --on-accent:#ffffff;
   --header-bg:rgba(20,17,13,.82); --r:16px;
 }
 
@@ -207,7 +160,7 @@ img { display: block; }
 .rcard-badge .star { color: var(--star); }
 .fav-btn {
   position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: none;
-  background: rgba(255, 255, 255, 0.92); color: #e23c1f; font-size: 1.05rem; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.92); color: var(--accent-strong); font-size: 1.05rem; display: grid; place-items: center;
   box-shadow: 0 4px 12px rgba(0,0,0,0.18); transition: var(--transition); z-index: 2;
 }
 .fav-btn:hover { transform: scale(1.12); }
