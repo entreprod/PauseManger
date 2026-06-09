@@ -119,7 +119,8 @@ img { display: block; }
   max-width: var(--maxw); margin: 0 auto; height: 68px; padding: 0 1rem;
   display: flex; align-items: center; justify-content: space-between;
 }
-.brand { display: flex; align-items: center; gap: 0.55rem; padding-left: 0.65rem; font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; }
+/* Marque : "Pause" + "Manger" collés, police pixel (rappel du logo P pixel-art) */
+.brand { display: inline-flex; align-items: center; gap: 0; padding-left: 0.5rem; font-family: 'Silkscreen', var(--font-head); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; white-space: nowrap; }
 .brand-logo {
   width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
@@ -394,8 +395,22 @@ img { display: block; }
   .restaurant-grid { grid-template-columns: 1fr; }
   .hero { padding-top: 1.6rem; }
   .menu-media { width: 90px; height: 90px; }
-  .nav-inner { padding: 0 0.8rem; }
-  .brand { font-size: 1.1rem; }
+
+  /* Navbar mobile : tout doit tenir sans déborder à droite */
+  .nav-inner { padding: 0 0.7rem; }
+  .brand { font-size: 0.95rem; padding-left: 0.15rem; letter-spacing: 0; }
+  .nav-actions { gap: 0.1rem; }
+  .icon-btn { width: 38px; height: 38px; font-size: 1.12rem; }
+  /* "Se connecter" → icône seule (le libellé débordait) */
+  .login-pill { width: 38px; height: 38px; padding: 0; justify-content: center; gap: 0; }
+  .login-pill span { display: none; }
+  /* Compte connecté → avatar seul */
+  .user-btn { padding: 0.25rem; }
+  .user-name { display: none; }
+
+  /* Chips : 2 lignes au lieu de 3 (plus compactes) */
+  .filters { gap: 0.38rem; margin: 1.1rem auto 1rem; }
+  .chip { padding: 0.28rem 0.56rem; font-size: 0.72rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
