@@ -45,6 +45,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; margin: 0; }
 a { color: inherit; text-decoration: none; }
 button { font-family: var(--font-body); cursor: pointer; }
 img { display: block; }
+svg { vertical-align: middle; }
 
 .container { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem; width: 100%; }
 .app { min-height: 100vh; padding-top: 68px; }
@@ -64,7 +65,7 @@ img { display: block; }
 /* Marque : "Pause" + "Manger" collés, police pixel (rappel du logo P pixel-art) */
 .brand { display: inline-flex; align-items: center; gap: 0; padding-left: 0.5rem; font-family: 'Silkscreen', var(--font-head); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; white-space: nowrap; }
 .brand-logo {
-  width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   color: var(--on-accent); font-size: 1.1rem; box-shadow: var(--shadow);
 }
@@ -74,13 +75,13 @@ img { display: block; }
 .icon-btn {
   position: relative; width: 40px; height: 40px; border-radius: 12px; border: none; padding: 0;
   background: transparent; color: var(--text); font-size: 1.2rem;
-  display: grid; place-items: center; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; transition: var(--transition);
 }
 .icon-btn:hover { background: var(--bg-soft); color: var(--accent); }
 .cart-badge {
   position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px;
   background: var(--accent); color: var(--on-accent); border-radius: var(--radius-pill);
-  font-size: 0.72rem; font-weight: 700; display: grid; place-items: center;
+  font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
   border: 2px solid var(--bg);
 }
 
@@ -147,7 +148,7 @@ img { display: block; }
 .rcard-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); }
 .media-inner { position: absolute; inset: 0; }
 .media-fallback {
-  position: absolute; inset: 0; display: grid; place-items: center; font-size: 3rem;
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem;
   background: linear-gradient(135deg, var(--accent-soft), var(--bg-soft));
 }
 .rcard-img { position: relative; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
@@ -160,7 +161,7 @@ img { display: block; }
 .rcard-badge .star { color: var(--star); }
 .fav-btn {
   position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: none;
-  background: rgba(255, 255, 255, 0.92); color: var(--accent-strong); font-size: 1.05rem; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.92); color: var(--accent-strong); font-size: 1.05rem; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 12px rgba(0,0,0,0.18); transition: var(--transition); z-index: 2;
 }
 .fav-btn:hover { transform: scale(1.12); }
@@ -260,7 +261,7 @@ img { display: block; }
 .citem-controls { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
 
 .stepper { display: inline-flex; align-items: center; gap: 0.7rem; background: var(--bg-soft); border-radius: var(--radius-pill); padding: 0.25rem; }
-.stepper-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--bg-elev); color: var(--text); font-size: 1.1rem; font-weight: 700; display: grid; place-items: center; box-shadow: var(--shadow); transition: var(--transition); }
+.stepper-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--bg-elev); color: var(--text); font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); transition: var(--transition); }
 .stepper-btn:hover { color: var(--accent); transform: scale(1.08); }
 .stepper .q { min-width: 18px; text-align: center; font-weight: 700; }
 .remove { background: none; border: none; color: var(--text-muted); font-size: 0.85rem; transition: var(--transition); }
@@ -293,7 +294,7 @@ img { display: block; }
 .pay-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 
 /* Confirmation de commande */
-.confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: grid; place-items: center; z-index: 2000; padding: 1rem; animation: pop 0.2s ease-out; }
+.confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 1rem; animation: pop 0.2s ease-out; }
 .confirm-card { background: var(--bg-elev); border-radius: var(--r); padding: 2.5rem 2rem; text-align: center; max-width: 380px; width: 100%; box-shadow: var(--shadow-hover); }
 .confirm-emoji { font-size: 3.5rem; animation: bounce 0.6s ease; }
 .confirm-card h2 { margin: 0.8rem 0 0.5rem; }
