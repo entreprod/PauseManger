@@ -43,7 +43,17 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="nav-inner">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" aria-label="PauseManger — accueil">
+          <svg className="brand-mark" viewBox="0 0 50 52" width="24" height="25" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="pm-mark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ff9d7e" />
+                <stop offset="1" stopColor="#d63a1e" />
+              </linearGradient>
+            </defs>
+            <rect x="3" y="2" width="16" height="48" rx="8" fill="url(#pm-mark)" />
+            <rect x="31" y="2" width="16" height="48" rx="8" fill="url(#pm-mark)" />
+          </svg>
           Pause<span>Manger</span>
         </Link>
 
