@@ -69,17 +69,14 @@ img { display: block; }
   color: var(--on-accent); font-size: 1.1rem; box-shadow: var(--shadow);
 }
 .brand span { color: var(--accent); }
-.nav-actions { display: flex; align-items: center; gap: 0.4rem; }
+.nav-actions { display: flex; align-items: center; gap: 0.5rem; }
 
 .icon-btn {
-  position: relative; width: 40px; height: 40px; border-radius: 12px; border: none;
+  position: relative; width: 40px; height: 40px; border-radius: 12px; border: none; padding: 0;
   background: transparent; color: var(--text); font-size: 1.2rem;
   display: grid; place-items: center; transition: var(--transition);
 }
 .icon-btn:hover { background: var(--bg-soft); color: var(--accent); }
-/* Bouton compte (déconnecté) : même icône ouverte que les autres, teinte accent */
-.login-icon { color: var(--accent); }
-.login-icon:hover { color: var(--accent-strong); }
 .cart-badge {
   position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px;
   background: var(--accent); color: var(--on-accent); border-radius: var(--radius-pill);
@@ -344,8 +341,8 @@ img { display: block; }
   /* Navbar mobile : icônes identiques + espacement régulier */
   .nav-inner { padding: 0 0.6rem; }
   .brand { font-size: 0.95rem; padding-left: 0.15rem; letter-spacing: 0; }
-  .nav-actions { gap: 0.25rem; }
-  .icon-btn { width: 38px; height: 38px; font-size: 1.12rem; }
+  .nav-actions { gap: 0.4rem; }
+  .icon-btn { width: 38px; height: 38px; font-size: 1.12rem; padding: 0; }
   /* Compte (connecté) : avatar seul, sans cadre, aligné sur les autres */
   .user-btn { padding: 0; background: transparent; border: none; }
   .user-name { display: none; }
