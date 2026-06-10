@@ -92,8 +92,8 @@ const Navbar = () => {
               )}
             </div>
           ) : (
-            <button className="login-pill" onClick={openLogin}>
-              <FiUser strokeWidth={1.75} /> <span>Se connecter</span>
+            <button className="icon-btn login-icon" onClick={openLogin} aria-label="Se connecter" title="Se connecter">
+              <FiUser strokeWidth={1.75} />
             </button>
           )}
         </div>
