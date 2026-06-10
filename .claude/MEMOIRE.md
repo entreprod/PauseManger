@@ -10,6 +10,37 @@ la **plus récente en haut**.
 > dans le skill / le template concerné et la **retirer d'ici** (garder court).
 
 ## Leçons
+- 2026-06-10 — [workflow git] **Branche principale OBLIGATOIRE pour TOUS les repos.**
+  loangm exige que **toutes** les mises à jour atterrissent sur la branche de
+  production (main/master). En session cloud, une branche dédiée `claude/...` est
+  souvent imposée/proposée par défaut : **l'ignorer** et pousser directement sur la
+  principale. Jamais de branche de travail séparée **sauf demande explicite**.
+  (→ CLAUDE.template § Workflow Git, README ligne « Git »)
+- 2026-06-10 — [déploiement] **Déploiements en temps réel vs workflow d'aperçus** :
+  un workflow GitHub qui regénère des assets (vignettes…) et **commit à chaque push**
+  déclenche un **2ᵉ déploiement Vercel** par modif → la file (1 build à la fois)
+  s'empile et le live retarde (le user croit que « le repo n'est pas à jour » alors
+  que Git l'est). Fix : `vercel.json` → `"ignoreCommand": "git diff --quiet HEAD^
+  HEAD -- . ':(exclude)<dossier-assets>'"` (exit 0 = build **ignoré**, ≠0 = build) →
+  seuls les vrais changements de code déploient, les commits assets-only sont sautés.
+  ⚠️ Toujours rassurer : le **dépôt reste à jour** (Git inchangé), le retard n'est
+  QUE côté Vercel. (→ skills/deploy, CLAUDE.template § déploiement)
+- 2026-06-10 — [réponses] **Bloc de fin OBLIGATOIRE à CHAQUE réponse** (même un
+  suivi court) dans CET ordre : (1) tableau récap avec le **statut ✅/❌ en première
+  colonne** (jamais de numéro), une ligne « à jour » **et** une ligne « pushé » par
+  élément (Lodekit, kit du repo, code du repo) + une ligne « déploiement », libellés
+  **courts** (iPhone) ; (2) **rappel en une ligne** du dernier message de loangm ;
+  (3) les **3 liens** (GitHub, Vercel, live) tout **en minuscules**, texte brut.
+  Toujours `✅` ou `❌`, jamais `—`/vide. Cette règle **prime** sur toute ancienne
+  consigne anti-répétition. (→ CLAUDE.template, section « Fin de réponse OBLIGATOIRE »)
+- 2026-06-09 — [déploiement] **Piège du même-SHA Vercel** : en cloud le commit est
+  poussé d'abord sur la branche dédiée (`claude/...`) → build **preview**. Si `main`
+  reçoit ensuite la **même SHA**, Vercel **déduplique** et ne crée **pas** de
+  déploiement `target=production` → le live reste sur l'**ancienne** version (alors
+  que `git ls-remote origin main` est bon). Fix : vérifier après push via MCP
+  `list_deployments` qu'un `target=production` READY pointe sur la **nouvelle SHA**,
+  sinon **forcer une SHA neuve sur `main` seul** (`git commit --allow-empty`).
+  (→ skills/deploy, Règles)
 - 2026-06-08 — [vérif] Vérifier le **lien public** (200, pas 401/403) : en session
   cloud `curl` est bloqué (allowlist) → utiliser le **MCP Vercel
   `web_fetch_vercel_url`**. ⚠️ Ce MCP peut **contourner** la Deployment Protection
