@@ -62,9 +62,8 @@ svg { vertical-align: middle; }
   max-width: var(--maxw); margin: 0 auto; height: 68px; padding: 0 1rem;
   display: flex; align-items: center; justify-content: space-between;
 }
-/* Marque : symbole "pause" (deux barres bi-ton) + "Pause" + "Manger", police pixel */
-.brand { display: inline-flex; align-items: center; gap: 0.45rem; padding-left: 0.4rem; font-family: 'Silkscreen', var(--font-head); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; white-space: nowrap; }
-.brand-mark { flex: 0 0 auto; display: block; }
+/* Marque : "Pause" + "Manger" en Quicksand (rond, géométrique), "Manger" en accent */
+.brand { display: inline-flex; align-items: center; gap: 0; padding-left: 0.5rem; font-family: 'Quicksand', var(--font-head); font-weight: 700; font-size: 1.28rem; letter-spacing: 0.2px; white-space: nowrap; }
 .brand span { color: var(--accent); }
 .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
 
