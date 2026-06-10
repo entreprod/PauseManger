@@ -338,17 +338,22 @@ img { display: block; }
   .hero { padding-top: 1.6rem; }
   .menu-media { width: 90px; height: 90px; }
 
-  /* Navbar mobile : tout doit tenir sans déborder à droite */
-  .nav-inner { padding: 0 0.7rem; }
+  /* Navbar mobile : 4 icônes identiques, espacement régulier */
+  .nav-inner { padding: 0 0.6rem; }
   .brand { font-size: 0.95rem; padding-left: 0.15rem; letter-spacing: 0; }
-  .nav-actions { gap: 0.1rem; }
+  .nav-actions { gap: 0.25rem; }
   .icon-btn { width: 38px; height: 38px; font-size: 1.12rem; }
-  /* "Se connecter" → icône seule (le libellé débordait) */
-  .login-pill { width: 38px; height: 38px; padding: 0; justify-content: center; gap: 0; }
+  /* Compte (déconnecté) : même style/taille que les autres icônes (plus de gros cercle plein) */
+  .login-pill {
+    width: 38px; height: 38px; padding: 0; gap: 0; justify-content: center;
+    background: transparent; color: var(--accent); font-size: 1.12rem; border-radius: 12px;
+  }
   .login-pill span { display: none; }
-  /* Compte connecté → avatar seul */
-  .user-btn { padding: 0.25rem; }
+  .login-pill:hover { background: var(--bg-soft); transform: none; }
+  /* Compte (connecté) : avatar seul, sans cadre, aligné sur les autres */
+  .user-btn { padding: 0; background: transparent; border: none; }
   .user-name { display: none; }
+  .user-avatar { width: 34px; height: 34px; }
 
   /* Chips : 2 lignes au lieu de 3 (plus compactes) */
   .filters { gap: 0.38rem; margin: 1.1rem auto 1rem; }

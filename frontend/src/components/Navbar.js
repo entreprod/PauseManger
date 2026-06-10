@@ -93,7 +93,7 @@ const Navbar = () => {
             </div>
           ) : (
             <button className="login-pill" onClick={openLogin}>
-              <FiUser /> <span>Se connecter</span>
+              <FiUser strokeWidth={1.75} /> <span>Se connecter</span>
             </button>
           )}
         </div>
