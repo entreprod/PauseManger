@@ -22,13 +22,6 @@ const RestaurantCard = ({ restaurant }) => {
   return (
     <article className="rcard fade-up" onClick={() => navigate(`/restaurant/${restaurant.id}`)}>
       <div className="rcard-media">
-        <button
-          className={`fav-btn ${fav ? 'active' : ''}`}
-          onClick={(e) => { e.stopPropagation(); toggleFavorite(restaurant.id); }}
-          aria-label={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-        >
-          <FaHeart />
-        </button>
         <SmartImage
           src={restaurant.image}
           alt={restaurant.name}
@@ -51,6 +44,14 @@ const RestaurantCard = ({ restaurant }) => {
           <span><FaMotorcycle size={12} /> {restaurant.deliveryFee === 0 ? 'Gratuit' : `${restaurant.deliveryFee.toFixed(2)}€`}</span>
           <span className="dot" />
           <span>{priceLabel(restaurant.priceLevel)}</span>
+          <button
+            className={`fav-inline ${fav ? 'active' : ''}`}
+            onClick={(e) => { e.stopPropagation(); toggleFavorite(restaurant.id); }}
+            aria-label={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+            title={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+          >
+            <FaHeart />
+          </button>
         </div>
         <div className="tag-row">
           {(restaurant.tags || []).map((t) => (
