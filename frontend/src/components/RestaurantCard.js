@@ -50,7 +50,7 @@ const RestaurantCard = ({ restaurant }) => {
             aria-label={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
             title={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
           >
-            <FaHeart />
+            <FaHeart size={15} />
           </button>
         </div>
         <div className="tag-row">

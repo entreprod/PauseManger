@@ -164,6 +164,8 @@ svg { vertical-align: middle; }
 }
 .fav-inline:hover { transform: scale(1.12); color: var(--accent); }
 .fav-inline.active { background: var(--accent); color: #fff; }
+/* Taille explicite : évite le collapse du SVG en flex sur iOS Safari */
+.fav-inline svg { width: 15px; height: 15px; flex-shrink: 0; }
 .rcard-body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
 .rcard-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .rcard-title { font-size: 1.15rem; font-weight: 700; }
