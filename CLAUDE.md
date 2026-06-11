@@ -54,6 +54,12 @@ sur une réponse de suivi courte / un simple accusé de réception.
 > ⚙️ Si une session cloud impose une branche dédiée (`claude/...`), le push direct
 > sur la branche de prod est explicitement autorisé pour ce repo.
 
+> 🚫 **JAMAIS de kit/Claude sur `main`** : ne committe/pousse **jamais** `.claude/`
+> (kit, skills, hooks, `MEMOIRE.md`) ni quoi que ce soit lié à Claude sur la branche de
+> prod. Scoper les `git add` au **code applicatif** (frontend/backend) ; **pas de
+> `git add -A` aveugle**. Le `.claude/` reste **présent en local** (le kit en a besoin et
+> se resynchronise depuis Lodekit) mais **ne se committe pas** sur `main`.
+
 ## ✍️ Identité des commits
 - Auteur **et** committer = **`loangm <loangm@users.noreply.github.com>`**.
 - Ne **jamais** écrire l'identifiant de modèle (`claude-...`) dans un commit/PR/commentaire.
