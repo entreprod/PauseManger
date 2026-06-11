@@ -1,7 +1,7 @@
 {
   "short_name": "PauseManger",
   "name": "PauseManger — Livraison de repas",
-  "description": "Commande tes plats préférés et fais-toi livrer en un éclair.",
+  "description": "Commande tes plats préférés et fais-toi livrer près de chez toi.",
   "icons": [
     {
       "src": "favicon.ico",
