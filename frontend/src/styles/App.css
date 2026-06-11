@@ -346,6 +346,8 @@ svg { vertical-align: middle; }
 
   /* Chips : 2 lignes au lieu de 3 (plus compactes) */
   .filters { gap: 0.38rem; margin: 1.1rem auto 1rem; }
+  /* Filtres : taille normale + conteneur étroit -> 3 lignes équilibrées (3+3+4), bloc centré */
+  .filters { gap: 0.4rem; margin: 1rem auto; max-width: 292px; }
   .chip { padding: 0.28rem 0.56rem; font-size: 0.72rem; }
 }
 
