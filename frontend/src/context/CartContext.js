@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import safeStorage from '../utils/safeStorage';
 
 export const CartContext = createContext();
 
@@ -8,7 +9,7 @@ export const CartProvider = ({ children }) => {
   // Panier persistant (survit au rafraîchissement)
   const [cart, setCart] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = safeStorage.get(STORAGE_KEY);
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -16,7 +17,7 @@ export const CartProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    safeStorage.set(STORAGE_KEY, JSON.stringify(cart));
   }, [cart]);
 
   // product doit contenir un `uid` unique (ex: `${restaurantId}-${itemId}`)

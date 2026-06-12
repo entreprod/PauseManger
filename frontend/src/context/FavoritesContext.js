@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useAuth } from './AuthContext';
 import { useToast } from './ToastContext';
+import safeStorage from '../utils/safeStorage';
 
 const FavoritesContext = createContext();
 const keyFor = (email) => `pausemanger-favorites:${email}`;
@@ -14,7 +15,7 @@ export const FavoritesProvider = ({ children }) => {
   const [favorites, setFavorites] = useState(() => {
     if (!user) return [];
     try {
-      const saved = localStorage.getItem(keyFor(user.email));
+      const saved = safeStorage.get(keyFor(user.email));
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -25,7 +26,7 @@ export const FavoritesProvider = ({ children }) => {
   useEffect(() => {
     if (!user) { setFavorites([]); return; }
     try {
-      const saved = localStorage.getItem(keyFor(user.email));
+      const saved = safeStorage.get(keyFor(user.email));
       setFavorites(saved ? JSON.parse(saved) : []);
     } catch {
       setFavorites([]);
@@ -35,7 +36,7 @@ export const FavoritesProvider = ({ children }) => {
   // Persiste les favoris du compte courant.
   useEffect(() => {
     if (!user) return;
-    localStorage.setItem(keyFor(user.email), JSON.stringify(favorites));
+    safeStorage.set(keyFor(user.email), JSON.stringify(favorites));
   }, [favorites, user]);
 
   const toggleFavorite = useCallback((id) => {

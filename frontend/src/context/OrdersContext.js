@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useAuth } from './AuthContext';
+import safeStorage from '../utils/safeStorage';
 
 const OrdersContext = createContext();
 const keyFor = (email) => `pausemanger-orders:${email}`;
@@ -19,7 +20,7 @@ export const OrdersProvider = ({ children }) => {
     }
 
     try {
-      const saved = localStorage.getItem(keyFor(user.email));
+      const saved = safeStorage.get(keyFor(user.email));
       setLocalOrders(saved ? JSON.parse(saved) : []);
     } catch {
       setLocalOrders([]);
@@ -40,7 +41,7 @@ export const OrdersProvider = ({ children }) => {
     if (!user) return;
     setLocalOrders((prev) => {
       const next = [order, ...prev];
-      localStorage.setItem(keyFor(user.email), JSON.stringify(next));
+      safeStorage.set(keyFor(user.email), JSON.stringify(next));
       return next;
     });
   }, [user]);

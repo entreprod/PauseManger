@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
+import safeStorage from '../utils/safeStorage';
 
 const AuthContext = createContext();
 const STORAGE_KEY = 'pausemanger-auth';
@@ -6,17 +7,17 @@ const STORAGE_KEY = 'pausemanger-auth';
 // Lit la session stockée et vérifie l'expiration du JWT (champ exp, en secondes).
 function loadStored() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = safeStorage.get(STORAGE_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
     const payload = JSON.parse(atob(data.token.split('.')[1]));
     if (payload.exp && payload.exp * 1000 < Date.now()) {
-      localStorage.removeItem(STORAGE_KEY);
+      safeStorage.remove(STORAGE_KEY);
       return null;
     }
     return data;
   } catch {
-    localStorage.removeItem(STORAGE_KEY);
+    safeStorage.remove(STORAGE_KEY);
     return null;
   }
 }
@@ -35,7 +36,7 @@ export const AuthProvider = ({ children }) => {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) return { ok: false, error: data.message || 'Connexion impossible' };
       const next = { token: data.token, user: data.user };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      safeStorage.set(STORAGE_KEY, JSON.stringify(next));
       setAuth(next);
       return { ok: true };
     } catch {
@@ -44,7 +45,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem(STORAGE_KEY);
+    safeStorage.remove(STORAGE_KEY);
     setAuth(null);
   }, []);
 
