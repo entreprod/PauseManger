@@ -53,7 +53,7 @@ const Restaurant = () => {
   };
 
   return (
-    <div className="container">
+    <div className="container resto-reveal">
       <button className="back-btn" onClick={() => navigate('/')}>
         <FaArrowLeft /> Retour aux restaurants
       </button>
