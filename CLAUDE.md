@@ -20,10 +20,6 @@ session (y compris les sessions cloud depuis l'iPhone).
   Env Vercel à définir : `JWT_SECRET` + `CI=false`. Détails du mode Services :
   `.claude/skills/setup/references/vercel-services.md`.
 
-> 🌐 **Lien public — à régler** : le live renvoie **403** aux visiteurs non connectés
-> (Deployment Protection activée). À désactiver : Vercel → projet `pausemanger` →
-> Settings → **Deployment Protection** → **Vercel Authentication = off** (Production).
-
 ## 🔗 Liens en fin de réponse
 Donner les **trois liens du projet** — dans l'ordre : **GitHub** (repo), **tableau
 de bord Vercel**, puis **live** — **une SEULE fois**, tout en bas.
