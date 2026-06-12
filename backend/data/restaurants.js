@@ -252,7 +252,7 @@ const restaurants = [
     image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
     menu: [
       { id: 1, name: "Poulet Tikka Masala", price: 12.99, tag: "Populaire", description: "Poulet mariné dans une sauce crémeuse aux épices.", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80" },
-      { id: 2, name: "Naan au Fromage", price: 4.99, tag: "Végétarien", description: "Pain indien moelleux garni de fromage fondant.", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=80" },
+      { id: 2, name: "Naan au Fromage", price: 4.99, tag: "Végétarien", description: "Pain indien moelleux garni de fromage fondant.", image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=80" },
       { id: 3, name: "Samoussas", price: 6.99, tag: "Épicé", description: "Beignets croustillants farcis aux légumes épicés.", image: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=400&q=80" },
     ],
   },
