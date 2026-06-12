@@ -101,7 +101,7 @@ svg { vertical-align: middle; }
 /* ---------------- Hero / Accueil ---------------- */
 .hero { text-align: center; padding: 2.6rem 1rem 1.4rem; }
 .hero-emoji { font-size: 2.4rem; }
-.hero-title { font-family: 'Fredoka', var(--font-head); font-weight: 600; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.1; margin: 0.5rem 0; }
+.hero-title { font-family: 'Fredoka', var(--font-head); font-weight: 600; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0.5rem 0 0.95rem; }
 .hero-title em { color: var(--accent); font-style: normal; }
 .hero-sub { color: var(--text-muted); font-size: 1.02rem; line-height: 1.4; max-width: 290px; margin: 0 auto 1.6rem; }
 
