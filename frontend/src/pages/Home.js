@@ -40,7 +40,7 @@ const Home = ({ initialFavOnly = false }) => {
   }
 
   return (
-    <div className="container">
+    <div className={`container${loading ? '' : ' is-ready'}`}>
       <header className="hero">
         <h1 className="hero-title reveal" style={{ '--i': 0 }}>Faim de <em>bons plats</em> ?</h1>
         <p className="hero-sub reveal" style={{ '--i': 1 }}>Commande tes plats préférés et fais-toi livrer en un éclair</p>
@@ -56,12 +56,7 @@ const Home = ({ initialFavOnly = false }) => {
         </div>
       </header>
 
-      {loading ? (
-        <div className="empty-state">
-          <span className="big">🍽️</span>
-          <p>Chargement des restaurants…</p>
-        </div>
-      ) : error ? (
+      {loading ? null : error ? (
         <div className="empty-state">
           <span className="big">⚠️</span>
           <p>Impossible de charger les restaurants. Réessaie plus tard.</p>
