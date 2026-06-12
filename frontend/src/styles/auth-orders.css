@@ -123,21 +123,6 @@
 }
 .user-avatar.lg { width: 40px; height: 40px; font-size: 0.95rem; }
 .user-name { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.login-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.9rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  border: none;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.88rem;
-  transition: var(--transition);
-}
-.login-pill:hover { background: var(--accent-strong); transform: translateY(-1px); }
 .user-menu {
   position: absolute;
   right: 0;

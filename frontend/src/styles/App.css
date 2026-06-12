@@ -80,27 +80,8 @@ svg { vertical-align: middle; }
   border: 2px solid var(--bg);
 }
 
-/* Sélecteur de thème */
-.theme-switcher { position: relative; }
-.theme-menu {
-  position: absolute; right: 0; top: 52px; width: 230px;
-  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow-hover); padding: 0.5rem; z-index: 1100;
-  animation: pop 0.18s ease-out;
-}
-.theme-menu-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); padding: 0.4rem 0.6rem; }
-.theme-option {
-  display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.6rem; border: none;
-  background: transparent; color: var(--text); border-radius: var(--radius-sm); font-size: 0.92rem; text-align: left;
-  transition: background var(--transition);
-}
-.theme-option:hover { background: var(--bg-soft); }
-.theme-option.active { background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; }
-.swatch { width: 26px; height: 26px; border-radius: 8px; flex: 0 0 auto; border: 1px solid rgba(0,0,0,0.08); }
-
 /* ---------------- Hero / Accueil ---------------- */
 .hero { text-align: center; padding: 2.6rem 1rem 1.4rem; }
-.hero-emoji { font-size: 2.4rem; }
 .hero-title { font-family: 'Fredoka', var(--font-head); font-weight: 600; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0.5rem 0 0.95rem; }
 .hero-title em { color: var(--accent); font-style: normal; }
 .hero-sub { color: var(--text-muted); font-size: 1.02rem; line-height: 1.4; max-width: 290px; margin: 0 auto 1.6rem; }

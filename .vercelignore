@@ -1,0 +1,6 @@
+# Fichiers exclus du déploiement Vercel (gardés versionnés sur GitHub).
+# Le kit Claude/Lodekit reste dans le repo mais ne doit jamais être envoyé à Vercel
+# (aucun rôle au build/déploiement — protège le déploiement de tout effet de bord).
+.claude/
+CLAUDE.md
+TODO.md
