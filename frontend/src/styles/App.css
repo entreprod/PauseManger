@@ -346,7 +346,7 @@ svg { vertical-align: middle; }
 @media (max-width: 600px) {
   .resto-details { grid-template-columns: 1fr; }
   .restaurant-grid { grid-template-columns: 1fr; }
-  .hero { padding-top: 1.6rem; }
+  .hero { padding: 1.6rem 1rem 0; }
   .menu-media { width: 90px; height: 90px; }
 
   /* Navbar mobile : icônes identiques + espacement régulier */
@@ -359,11 +359,13 @@ svg { vertical-align: middle; }
   .user-name { display: none; }
   .user-avatar { width: 34px; height: 34px; }
 
-  /* Chips : 2 lignes au lieu de 3 (plus compactes) */
-  .filters { gap: 0.38rem; margin: 1.1rem auto 1rem; }
-  /* Filtres : taille normale + conteneur étroit -> 3 lignes équilibrées (3+3+4), bloc centré */
-  .filters { gap: 0.4rem; margin: 1rem auto 2rem; max-width: 292px; }
+  /* Filtres : 3 lignes équilibrées (3+3+4), bloc centré ; rangées aérées sans
+     changer le calage horizontal (column-gap inchangé, row-gap plus large). */
+  .filters { column-gap: 0.4rem; row-gap: 0.6rem; margin: 1.5rem auto; max-width: 292px; }
   .chip { padding: 0.28rem 0.56rem; font-size: 0.72rem; }
+  /* Rythme vertical homogène (1.5rem) entre sous-titre, recherche, chips, section */
+  .hero-sub { margin-bottom: 1.5rem; }
+  .section-head { margin: 1.5rem 0 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
