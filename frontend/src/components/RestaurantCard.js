@@ -48,14 +48,6 @@ const RestaurantCard = ({ restaurant, index = 0 }) => {
           <span><FaMotorcycle size={12} /> {!restaurant.deliveryFee ? 'Gratuit' : `${Number(restaurant.deliveryFee).toFixed(2)}€`}</span>
           <span className="dot" />
           <span>{priceLabel(restaurant.priceLevel)}</span>
-          <button
-            className={`fav-inline ${fav ? 'active' : ''}`}
-            onClick={(e) => { e.stopPropagation(); toggleFavorite(restaurant.id); }}
-            aria-label={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-            title={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-          >
-            <FaHeart size={15} />
-          </button>
         </div>
         <div className="tag-row">
           {(restaurant.tags || []).map((t) => (
@@ -63,6 +55,15 @@ const RestaurantCard = ({ restaurant, index = 0 }) => {
           ))}
         </div>
       </div>
+
+      <button
+        className={`fav-inline ${fav ? 'active' : ''}`}
+        onClick={(e) => { e.stopPropagation(); toggleFavorite(restaurant.id); }}
+        aria-label={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+        title={fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+      >
+        <FaHeart size={15} />
+      </button>
     </article>
   );
 };
