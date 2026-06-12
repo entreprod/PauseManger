@@ -1,6 +1,5 @@
-// Contrôleur d'authentification (serveur Express local).
-// La logique de connexion est partagée avec la fonction serverless Vercel
-// (api/login.js) via backend/lib/auth.js — source unique, aucune duplication.
+// Contrôleur d'authentification (serveur Express).
+// La logique de connexion vit dans backend/lib/auth.js — source unique.
 // Démo : pas d'inscription (les comptes sont pré-écrits dans backend/data/users.js).
 const { authenticate } = require('../lib/auth');
 

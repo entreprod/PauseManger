@@ -1,8 +1,7 @@
 // Comptes de démonstration — PauseManger. SOURCE UNIQUE.
-// Importé par le serveur Express local (backend/lib/auth.js) ET par la fonction
-// serverless Vercel (api/login.js). Démo : pas d'inscription, ces comptes sont
-// écrits en dur dans le code (donc versionnés dans GitHub — c'est du code, pas
-// de la donnée utilisateur).
+// Importé par la logique d'auth (backend/lib/auth.js). Démo : pas d'inscription,
+// ces comptes sont écrits en dur dans le code (donc versionnés dans GitHub —
+// c'est du code, pas de la donnée utilisateur).
 //
 // Les mots de passe sont stockés HACHÉS (bcrypt), comme dans une vraie app.
 // Identifiants en clair pour la démo :

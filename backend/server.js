@@ -21,9 +21,9 @@ app.get('/', (req, res) => {
 
 // Routeur API réutilisable — un seul jeu de routes monté à deux endroits.
 const api = express.Router();
-api.use('/restaurants', restaurantRoutes); // catalogue        (= api/restaurants.js)
-api.post('/login', authController.login);   // connexion        (= api/login.js)
-api.use('/orders', orderRoutes);            // historique seed  (= api/orders.js)
+api.use('/restaurants', restaurantRoutes); // catalogue
+api.post('/login', authController.login);   // connexion
+api.use('/orders', orderRoutes);            // historique seed
 
 // Deux points de montage pour une parité dev/prod parfaite :
 //  - "/api" : en local, le proxy CRA renvoie /api/* vers ce serveur (port 5000).

@@ -1,7 +1,6 @@
 // Données restaurants — PauseManger : SOURCE UNIQUE.
-// Servi en dev par le serveur Express (routes /api/restaurants) et en prod par
-// la fonction serverless Vercel (api/restaurants.js). Le frontend les récupère
-// via fetch('/api/restaurants') — aucune copie côté frontend.
+// Servi par le serveur Express (route /api/restaurants), en dev comme en prod.
+// Le frontend les récupère via fetch('/api/restaurants') — aucune copie côté frontend.
 
 const restaurants = [
   {

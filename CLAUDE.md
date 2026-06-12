@@ -90,8 +90,6 @@ sur une réponse de suivi courte / un simple accusé de réception.
   RestaurantsContext, panier, favoris, thème), `pages/`, `components/`, `styles/`.
   Les appels API utilisent des URL relatives `fetch('/api/...')` (même domaine).
 - **Déploiement** → `vercel.json` : mode **Services** (`experimentalServices`).
-- **`api/` (racine)** → ancienne variante en fonctions serverless, **inutilisée**
-  en mode Services (conservée pour référence).
 
 ## ⚡ Efficacité & économie de tokens
 1. S'appuyer sur ce `CLAUDE.md` (carte) plutôt que de tout scanner.

@@ -3,9 +3,9 @@ info:
   title: PauseManger API
   version: 2.2.0
   description: >
-    API de la démo PauseManger. En production, ces routes sont servies par les
-    fonctions serverless Vercel du dossier `api/` ; en développement, par le
-    serveur Express (`backend/`) via le proxy CRA. Démo sans base de données :
+    API de la démo PauseManger. Ces routes sont servies par le serveur Express
+    (`backend/`) : en production via le service backend Vercel (mode Services),
+    en développement via le proxy CRA. Démo sans base de données :
     comptes pré-écrits et commandes conservées côté client.
 servers:
   - url: http://localhost:5000

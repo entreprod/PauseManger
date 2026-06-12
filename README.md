@@ -146,11 +146,7 @@ vers le backend (port 5000) — garde donc les **deux** serveurs démarrés en d
 
 ```
 PauseManger/
-├── api/                     # Fonctions serverless Vercel (prod)
-│   ├── restaurants.js       # GET  /api/restaurants
-│   ├── login.js             # POST /api/login
-│   └── orders.js            # GET  /api/orders (commandes d'exemple du compte)
-├── backend/                 # API Express (dev via proxy) + source unique des données
+├── backend/                 # API Express (dev + prod) + source unique des données
 │   ├── controllers/         # Logique métier
 │   ├── data/                # Restaurants, comptes démo, commandes d'exemple
 │   ├── lib/                 # Logique partagée (auth / JWT)
@@ -194,9 +190,7 @@ Le frontend appelle `/api/*` (même domaine → pas de CORS). Sur Vercel, le pr�
 > `backend/data/users.js` (connexion via JWT), et les commandes passées en ligne sont
 > conservées côté navigateur (localStorage). Pour une vraie persistance multi-appareils,
 > brancher une base (Vercel KV, Postgres…). Le serveur Express de `backend/` est partagé
-> entre le développement local (via le proxy CRA) et la production (service Vercel) ;
-> le dossier [`api/`](./api) contient l'ancienne variante en fonctions serverless,
-> conservée à titre de référence (inutilisée en mode Services).
+> entre le développement local (via le proxy CRA) et la production (service Vercel).
 
 -----
 

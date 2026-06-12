@@ -13,7 +13,6 @@ import Home from './pages/Home';
 import Cart from './pages/Cart';
 import Orders from './pages/Orders';
 import Restaurant from './pages/Restaurant';
-import RestaurantDetails from './pages/RestaurantDetails';
 import './styles/App.css';
 import './styles/auth-orders.css';
 
@@ -36,7 +35,6 @@ function App() {
                         <Route path="/cart" element={<Cart />} />
                         <Route path="/commandes" element={<Orders />} />
                         <Route path="/restaurant/:id" element={<Restaurant />} />
-                        <Route path="/restaurant/:id/menu" element={<RestaurantDetails />} />
                       </Routes>
                     </main>
                   </Router>

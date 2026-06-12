@@ -1,7 +1,6 @@
 // Contrôleur des commandes (serveur Express local).
 // Démo : les commandes créées par l'utilisateur vivent côté client (localStorage).
-// Le serveur ne renvoie que les commandes d'EXEMPLE (seed) du compte connecté,
-// en miroir exact de la fonction serverless api/orders.js (même source de données).
+// Le serveur ne renvoie que les commandes d'EXEMPLE (seed) du compte connecté.
 const { verifyToken } = require('../lib/auth');
 const seedOrders = require('../data/orders');
 

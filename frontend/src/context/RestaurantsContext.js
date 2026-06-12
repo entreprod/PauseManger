@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 
 // Source unique des données : l'API backend (/api/restaurants).
 // En dev, le proxy CRA renvoie vers le serveur Express (localhost:5000).
-// En prod (Vercel), c'est la fonction serverless api/restaurants.js qui répond.
+// En prod (Vercel, mode Services), le service backend Express répond sur /api.
 const RestaurantsContext = createContext();
 
 export const RestaurantsProvider = ({ children }) => {

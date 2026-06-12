@@ -1,7 +1,6 @@
 // Logique d'authentification — PauseManger (démo).
-// SOURCE UNIQUE de la connexion : utilisée à la fois par le serveur Express
-// local (backend/controllers/authController.js) et par la fonction serverless
-// Vercel (api/login.js). Aucune duplication de logique.
+// SOURCE UNIQUE de la connexion, utilisée par le contrôleur Express
+// (backend/controllers/authController.js). Aucune duplication de logique.
 //
 // Démo : pas d'inscription. Les comptes sont pré-écrits dans backend/data/users.js
 // (mots de passe hachés avec bcrypt, comme dans une vraie app).
