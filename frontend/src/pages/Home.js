@@ -15,12 +15,14 @@ const Home = ({ initialFavOnly = false }) => {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return restaurants.filter((r) => {
+    const list = Array.isArray(restaurants) ? restaurants : [];
+    return list.filter((r) => {
+      if (!r) return false;
       const matchQuery =
         !q ||
-        r.name.toLowerCase().includes(q) ||
-        r.cuisine.toLowerCase().includes(q) ||
-        r.specialties.some((s) => s.toLowerCase().includes(q));
+        (r.name || '').toLowerCase().includes(q) ||
+        (r.cuisine || '').toLowerCase().includes(q) ||
+        (r.specialties || []).some((s) => (s || '').toLowerCase().includes(q));
       const matchCuisine = cuisine === 'Toutes' || r.cuisine === cuisine;
       const matchFav = !favOnly || favorites.includes(r.id);
       return matchQuery && matchCuisine && matchFav;

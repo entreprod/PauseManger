@@ -63,7 +63,8 @@ const Orders = () => {
       <div className="orders-list">
         {orders.map((o) => {
           const open = openId === o.id;
-          const count = o.items.reduce((s, i) => s + i.quantity, 0);
+          const items = Array.isArray(o.items) ? o.items : [];
+          const count = items.reduce((s, i) => s + (i.quantity || 0), 0);
           return (
             <article key={o.id} className="ocard">
               <button className="ocard-head" onClick={() => setOpenId(open ? null : o.id)}>
@@ -73,17 +74,17 @@ const Orders = () => {
                 </div>
                 <div className="ocard-right">
                   <span className={statusClass(o.status)}>{o.status}</span>
-                  <span className="ocard-total">{o.total.toFixed(2)}€</span>
+                  <span className="ocard-total">{Number(o.total || 0).toFixed(2)}€</span>
                   <FiChevronDown className={`ocard-chev ${open ? 'up' : ''}`} />
                 </div>
               </button>
               <div className="ocard-summary">
-                {count} article{count > 1 ? 's' : ''} · {o.items[0]?.restaurantName}
+                {count} article{count > 1 ? 's' : ''} · {items[0]?.restaurantName}
               </div>
 
               {open && (
                 <div className="ocard-detail">
-                  {o.items.map((it) => (
+                  {items.map((it) => (
                     <div key={it.uid} className="oitem">
                       <SmartImage src={it.image} alt={it.name} emoji={it.emoji} wrapperClass="oitem-media" imgClass="oitem-img" />
                       <div className="oitem-info">
@@ -91,7 +92,7 @@ const Orders = () => {
                         <span className="oitem-resto">{it.emoji} {it.restaurantName}</span>
                       </div>
                       <span className="oitem-qty">×{it.quantity}</span>
-                      <span className="oitem-price">{(it.price * it.quantity).toFixed(2)}€</span>
+                      <span className="oitem-price">{Number((it.price || 0) * (it.quantity || 0)).toFixed(2)}€</span>
                     </div>
                   ))}
 
@@ -100,9 +101,9 @@ const Orders = () => {
                   )}
 
                   <div className="ocard-lines">
-                    <div className="oline"><span>Sous-total</span><span>{o.subtotal.toFixed(2)}€</span></div>
-                    <div className="oline"><span>Livraison</span><span>{o.deliveryFee === 0 ? 'Gratuite' : `${o.deliveryFee.toFixed(2)}€`}</span></div>
-                    <div className="oline total"><span>Total</span><span>{o.total.toFixed(2)}€</span></div>
+                    <div className="oline"><span>Sous-total</span><span>{Number(o.subtotal || 0).toFixed(2)}€</span></div>
+                    <div className="oline"><span>Livraison</span><span>{!o.deliveryFee ? 'Gratuite' : `${Number(o.deliveryFee).toFixed(2)}€`}</span></div>
+                    <div className="oline total"><span>Total</span><span>{Number(o.total || 0).toFixed(2)}€</span></div>
                   </div>
 
                   <button className="reorder-btn" onClick={() => reorder(o)}>

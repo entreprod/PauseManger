@@ -45,7 +45,7 @@ const RestaurantCard = ({ restaurant, index = 0 }) => {
         <div className="rcard-meta">
           <span><FaClock size={11} /> {restaurant.deliveryTime}</span>
           <span className="dot" />
-          <span><FaMotorcycle size={12} /> {restaurant.deliveryFee === 0 ? 'Gratuit' : `${restaurant.deliveryFee.toFixed(2)}€`}</span>
+          <span><FaMotorcycle size={12} /> {!restaurant.deliveryFee ? 'Gratuit' : `${Number(restaurant.deliveryFee).toFixed(2)}€`}</span>
           <span className="dot" />
           <span>{priceLabel(restaurant.priceLevel)}</span>
           <button

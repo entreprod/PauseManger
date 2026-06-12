@@ -19,7 +19,9 @@ export const RestaurantsProvider = ({ children }) => {
       })
       .then((data) => {
         if (active) {
-          setRestaurants(data);
+          // Toujours un tableau : si l'API renvoie une forme inattendue, on ne
+          // laisse jamais .map() planter toute l'app.
+          setRestaurants(Array.isArray(data) ? data : []);
           setLoading(false);
         }
       })
@@ -35,7 +37,7 @@ export const RestaurantsProvider = ({ children }) => {
   }, []);
 
   // Liste des cuisines dérivée des données (pour les filtres de l'accueil).
-  const cuisines = [...new Set(restaurants.map((r) => r.cuisine))];
+  const cuisines = [...new Set((Array.isArray(restaurants) ? restaurants : []).map((r) => r.cuisine).filter(Boolean))];
 
   return (
     <RestaurantsContext.Provider value={{ restaurants, cuisines, loading, error }}>
