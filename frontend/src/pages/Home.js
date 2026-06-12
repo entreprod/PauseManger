@@ -45,7 +45,10 @@ const Home = ({ initialFavOnly = false }) => {
     <div className={`container${loading ? '' : ' is-ready'}`}>
       <header className="hero">
         <h1 className="hero-title reveal" style={{ '--i': 0 }}>Faim de <em>bons plats</em> ?</h1>
-        <p className="hero-sub reveal" style={{ '--i': 1 }}>Commande tes plats préférés et fais-toi livrer en un éclair</p>
+        <p className="hero-sub reveal" style={{ '--i': 1 }}>
+          <span style={{ whiteSpace: 'nowrap' }}>Commande tes plats préférés</span>{' '}
+          <span style={{ whiteSpace: 'nowrap' }}>et fais-toi livrer en un éclair</span>
+        </p>
         <div className="search-wrap reveal" style={{ '--i': 2 }}>
           <FaSearch className="search-icon" />
           <input
