@@ -330,6 +330,9 @@ svg { vertical-align: middle; }
 /* Navbar : glissement du haut vers le bas (page d'accueil uniquement) */
 @keyframes navDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: translateY(0); } }
 .navbar.reveal-nav { animation: navDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Transition d'entrée d'une page (ex. fiche restaurant) */
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.page-enter { animation: pageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 900px) {
