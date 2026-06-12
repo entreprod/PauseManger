@@ -42,9 +42,9 @@ const Home = ({ initialFavOnly = false }) => {
   return (
     <div className="container">
       <header className="hero">
-        <h1 className="hero-title">Faim de <em>bons plats</em> ?</h1>
-        <p className="hero-sub">Commande tes plats préférés et fais-toi livrer en un éclair</p>
-        <div className="search-wrap">
+        <h1 className="hero-title reveal" style={{ '--i': 0 }}>Faim de <em>bons plats</em> ?</h1>
+        <p className="hero-sub reveal" style={{ '--i': 1 }}>Commande tes plats préférés et fais-toi livrer en un éclair</p>
+        <div className="search-wrap reveal" style={{ '--i': 2 }}>
           <FaSearch className="search-icon" />
           <input
             className="search-input"
@@ -68,7 +68,7 @@ const Home = ({ initialFavOnly = false }) => {
         </div>
       ) : (
         <>
-          <div className="filters">
+          <div className="filters reveal" style={{ '--i': 3 }}>
             <button className={`chip ${cuisine === 'Toutes' ? 'active' : ''}`} onClick={() => setCuisine('Toutes')}>
               🍽️ Toutes
             </button>
@@ -79,7 +79,7 @@ const Home = ({ initialFavOnly = false }) => {
             ))}
           </div>
 
-          <div className="section-head">
+          <div className="section-head reveal" style={{ '--i': 4 }}>
             <h2>{favOnly ? '❤️ Tes favoris' : cuisine === 'Toutes' ? 'Tous les restaurants' : cuisine}</h2>
             <span className="count">{filtered.length} resto{filtered.length > 1 ? 's' : ''}</span>
           </div>
@@ -100,8 +100,8 @@ const Home = ({ initialFavOnly = false }) => {
             </div>
           ) : (
             <div className="restaurant-grid">
-              {filtered.map((r) => (
-                <RestaurantCard key={r.id} restaurant={r} />
+              {filtered.map((r, i) => (
+                <RestaurantCard key={r.id} restaurant={r} index={i} />
               ))}
             </div>
           )}

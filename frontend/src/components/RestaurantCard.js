@@ -14,13 +14,17 @@ export const tagClass = (tag) => {
   return 'tag';
 };
 
-const RestaurantCard = ({ restaurant }) => {
+const RestaurantCard = ({ restaurant, index = 0 }) => {
   const navigate = useNavigate();
   const { isFavorite, toggleFavorite } = useFavorites();
   const fav = isFavorite(restaurant.id);
 
   return (
-    <article className="rcard fade-up" onClick={() => navigate(`/restaurant/${restaurant.id}`)}>
+    <article
+      className="rcard reveal"
+      style={{ '--i': 5 + Math.min(index, 14) }}
+      onClick={() => navigate(`/restaurant/${restaurant.id}`)}
+    >
       <div className="rcard-media">
         <SmartImage
           src={restaurant.image}
