@@ -14,8 +14,17 @@ export const ThemeProvider = ({ children }) => {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     safeStorage.set('pausemanger-theme', theme);
-    const meta = document.getElementById('theme-color-meta');
-    if (meta) meta.setAttribute('content', THEME_COLORS[theme] || '#fff6f3');
+    // Couleur de la barre Safari (theme-color). On REMPLACE la balise <meta> au lieu
+    // d'éditer son attribut `content` : iOS Safari ne repeint pas toujours la barre
+    // sur une simple modification, mais recréer le nœud force la prise en compte.
+    const color = THEME_COLORS[theme] || '#fff6f3';
+    const old = document.getElementById('theme-color-meta');
+    if (old) old.remove();
+    const meta = document.createElement('meta');
+    meta.setAttribute('name', 'theme-color');
+    meta.setAttribute('id', 'theme-color-meta');
+    meta.setAttribute('content', color);
+    document.head.appendChild(meta);
   }, [theme]);
 
   const setTheme = (id) => setThemeState(id);
