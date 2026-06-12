@@ -327,6 +327,9 @@ svg { vertical-align: middle; }
    En pause tant que la page charge ; démarre quand le conteneur a .is-ready. */
 .reveal { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); animation-play-state: paused; }
 .is-ready .reveal { animation-play-state: running; }
+/* Navbar : glissement du haut vers le bas (page d'accueil uniquement) */
+@keyframes navDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: translateY(0); } }
+.navbar.reveal-nav { animation: navDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 900px) {

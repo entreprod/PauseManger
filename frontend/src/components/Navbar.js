@@ -1,5 +1,5 @@
 import React, { useContext, useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { FiShoppingBag, FiMoon, FiSun, FiHeart, FiUser, FiLogOut, FiClipboard } from 'react-icons/fi';
 import { CartContext } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
@@ -18,6 +18,7 @@ const Navbar = () => {
   const count = getTotalQuantity();
   const favCount = favorites.length;
   const isDark = theme === 'sombre';
+  const isHome = useLocation().pathname === '/';
 
   const firstName = user ? user.name.split(' ')[0] : '';
   const initials = user
@@ -41,7 +42,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="navbar">
+    <nav className={`navbar${isHome ? ' reveal-nav' : ''}`}>
       <div className="nav-inner">
         <Link to="/" className="brand" aria-label="PauseManger — accueil">
           Pause<span>Manger</span>
